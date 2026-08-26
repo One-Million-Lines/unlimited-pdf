@@ -21,6 +21,7 @@ import qpdfWasmUrl from 'qpdf-wasm/qpdf.wasm?url';
 import initQpdf from 'qpdf-wasm';
 
 import { ToolError } from '../core/pipeline/types';
+import { t } from '../shared/i18n';
 
 /** Cached WASM binary so we fetch it only once per worker lifetime. */
 let cachedBinary: ArrayBuffer | null = null;
@@ -28,7 +29,7 @@ let cachedBinary: ArrayBuffer | null = null;
 async function getWasmBinary(): Promise<ArrayBuffer> {
   if (cachedBinary) return cachedBinary;
   const resp = await fetch(qpdfWasmUrl);
-  if (!resp.ok) throw new Error(`Failed to load qpdf.wasm: ${resp.status}`);
+  if (!resp.ok) throw new Error(t('errorFailedLoadQpdf', String(resp.status)));
   cachedBinary = await resp.arrayBuffer();
   return cachedBinary;
 }
@@ -91,16 +92,16 @@ async function runQpdf(inputBytes: Uint8Array, args: string[]): Promise<Uint8Arr
 function mapQpdfError(stderr: string, exitCode: number): ToolError {
   const lower = stderr.toLowerCase();
   if (lower.includes('invalid password') || lower.includes('password required') || lower.includes('wrong password')) {
-    return new ToolError('passwordRequired', 'Incorrect password. Please check and try again.');
+    return new ToolError('passwordRequired', t('errorIncorrectPassword'));
   }
   if (lower.includes('not encrypted') || lower.includes('not password-protected')) {
-    return new ToolError('validation', 'This PDF is not password-protected, so there is nothing to unlock.');
+    return new ToolError('validation', t('errorNotPasswordProtected'));
   }
   if (lower.includes('damaged') || lower.includes('syntax error') || lower.includes('not a pdf')) {
-    return new ToolError('damaged', 'This PDF could not be read. It may be damaged or unsupported.');
+    return new ToolError('damaged', t('errorPdfCouldNotReadShort'));
   }
   const msg = stderr || `qpdf exited with code ${exitCode}.`;
-  return new ToolError('unknown', `PDF processing failed: ${msg.split('\n')[0].substring(0, 200)}`);
+  return new ToolError('unknown', t('errorPdfProcessingFailed', msg.split('\n')[0].substring(0, 200)));
 }
 
 /** Secure random base-62 string for the owner password. */
@@ -124,7 +125,7 @@ export interface ProtectOptions {
 
 export async function protectPdf(bytes: Uint8Array, options: ProtectOptions): Promise<Uint8Array> {
   const { userPassword, keyBits = 256 } = options;
-  if (!userPassword) throw new ToolError('validation', 'Enter a password to protect the PDF.');
+  if (!userPassword) throw new ToolError('validation', t('errorEnterProtectPassword'));
 
   // Generate a distinct, strong owner password. The UI does not expose this.
   let ownerPassword = randomOwnerPassword();
@@ -145,7 +146,7 @@ export interface UnlockOptions {
 
 export async function unlockPdf(bytes: Uint8Array, options: UnlockOptions): Promise<Uint8Array> {
   const { password } = options;
-  if (!password) throw new ToolError('validation', 'Enter the password to unlock the PDF.');
+  if (!password) throw new ToolError('validation', t('errorEnterUnlockPassword'));
   // qpdf: --password='PASSWORD' --decrypt --
   const args = [`--password=${password}`, '--decrypt'];
   return runQpdf(bytes, args);

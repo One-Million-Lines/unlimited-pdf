@@ -1,0 +1,1330 @@
+{
+  "extName": {
+    "message": "UnlimitedPDF — Private PDF Toolbox",
+    "description": "Extension name (manifest)."
+  },
+  "extShortName": {
+    "message": "UnlimitedPDF",
+    "description": "Short extension name (manifest)."
+  },
+  "extDesc": {
+    "message": "Merge, split, organize, convert, compress and annotate PDFs locally in Chrome. Free, open source, no uploads, no accounts.",
+    "description": "Store/manifest description under 132 characters."
+  },
+  "actionTitle": {
+    "message": "Open UnlimitedPDF",
+    "description": "Browser action title."
+  },
+  "contextMenuOpenLink": {
+    "message": "Open link in UnlimitedPDF",
+    "description": "Context menu item for PDF links."
+  },
+  "productSubtitle": {
+    "message": "Private PDF toolbox",
+    "description": "Short product tagline."
+  },
+  "commonSettings": {
+    "message": "Settings",
+    "description": "Settings button label."
+  },
+  "commonClose": {
+    "message": "Close",
+    "description": "Close button label."
+  },
+  "commonCancel": {
+    "message": "Cancel",
+    "description": "Cancel button label."
+  },
+  "commonDone": {
+    "message": "Done",
+    "description": "Done button label."
+  },
+  "commonOk": {
+    "message": "OK",
+    "description": "OK button label."
+  },
+  "commonSave": {
+    "message": "Save",
+    "description": "Save button label."
+  },
+  "commonRemove": {
+    "message": "Remove",
+    "description": "Remove button label."
+  },
+  "commonMoveUp": {
+    "message": "Move up",
+    "description": "Move item upward."
+  },
+  "commonMoveDown": {
+    "message": "Move down",
+    "description": "Move item downward."
+  },
+  "commonMoveEarlier": {
+    "message": "Move earlier",
+    "description": "Move image earlier."
+  },
+  "commonMoveLater": {
+    "message": "Move later",
+    "description": "Move image later."
+  },
+  "commonMoveLeft": {
+    "message": "Move left",
+    "description": "Move page left."
+  },
+  "commonMoveRight": {
+    "message": "Move right",
+    "description": "Move page right."
+  },
+  "commonGitHub": {
+    "message": "GitHub",
+    "description": "GitHub label."
+  },
+  "commonOpenSource": {
+    "message": "Open source",
+    "description": "Open source link label."
+  },
+  "commonFeedback": {
+    "message": "Feedback",
+    "description": "Feedback link label."
+  },
+  "commonWeak": {
+    "message": "Weak",
+    "description": "Weak password strength."
+  },
+  "commonFair": {
+    "message": "Fair",
+    "description": "Fair password strength."
+  },
+  "commonStrong": {
+    "message": "Strong",
+    "description": "Strong password strength."
+  },
+  "commonYes": {
+    "message": "Yes",
+    "description": "Yes value."
+  },
+  "commonNo": {
+    "message": "No",
+    "description": "No value."
+  },
+  "categoryOrganize": {
+    "message": "Organize",
+    "description": "Tool category."
+  },
+  "categoryConvert": {
+    "message": "Convert",
+    "description": "Tool category."
+  },
+  "categoryEdit": {
+    "message": "Edit",
+    "description": "Tool category."
+  },
+  "categoryOptimize": {
+    "message": "Optimize",
+    "description": "Tool category."
+  },
+  "categorySecure": {
+    "message": "Secure",
+    "description": "Tool category."
+  },
+  "toolOrganizeName": {
+    "message": "Organize pages",
+    "description": "Tool name."
+  },
+  "toolOrganizeShort": {
+    "message": "Reorder, rotate, delete, duplicate and reverse pages.",
+    "description": "Tool short description."
+  },
+  "toolMergeName": {
+    "message": "Merge PDFs",
+    "description": "Tool name."
+  },
+  "toolMergeShort": {
+    "message": "Combine several PDFs into one, in any order.",
+    "description": "Tool short description."
+  },
+  "toolSplitName": {
+    "message": "Split & extract",
+    "description": "Tool name."
+  },
+  "toolSplitShort": {
+    "message": "Split into parts or extract page ranges.",
+    "description": "Tool short description."
+  },
+  "toolImagesToPdfName": {
+    "message": "Images to PDF",
+    "description": "Tool name."
+  },
+  "toolImagesToPdfShort": {
+    "message": "Turn JPG, PNG or WebP images into a PDF.",
+    "description": "Tool short description."
+  },
+  "toolPdfToImagesName": {
+    "message": "PDF to images",
+    "description": "Tool name."
+  },
+  "toolPdfToImagesShort": {
+    "message": "Export pages as JPG, PNG or WebP.",
+    "description": "Tool short description."
+  },
+  "toolExtractTextName": {
+    "message": "Extract text",
+    "description": "Tool name."
+  },
+  "toolExtractTextShort": {
+    "message": "Get the selectable text as a .txt file.",
+    "description": "Tool short description."
+  },
+  "toolWatermarkName": {
+    "message": "Watermark",
+    "description": "Tool name."
+  },
+  "toolWatermarkShort": {
+    "message": "Stamp text across pages with adjustable opacity.",
+    "description": "Tool short description."
+  },
+  "toolPageNumbersName": {
+    "message": "Page numbers",
+    "description": "Tool name."
+  },
+  "toolPageNumbersShort": {
+    "message": "Add page numbers with a custom format and position.",
+    "description": "Tool short description."
+  },
+  "toolOptimizeName": {
+    "message": "Optimize (lossless)",
+    "description": "Tool name."
+  },
+  "toolOptimizeShort": {
+    "message": "Repack the file and optionally strip metadata.",
+    "description": "Tool short description."
+  },
+  "toolCompressName": {
+    "message": "Compress (raster)",
+    "description": "Tool name."
+  },
+  "toolCompressShort": {
+    "message": "Strongly shrink by rasterizing pages.",
+    "description": "Tool short description."
+  },
+  "toolCompressWarning": {
+    "message": "Raster compression turns pages into images. Selectable text, links, forms, annotations and accessibility tags are lost. The original file is always kept.",
+    "description": "Warning shown before raster compression."
+  },
+  "toolProtectName": {
+    "message": "Protect PDF",
+    "description": "Tool name."
+  },
+  "toolProtectShort": {
+    "message": "Add an AES-256 password. Anyone opening the file will need this password.",
+    "description": "Tool short description."
+  },
+  "toolUnlockName": {
+    "message": "Unlock PDF",
+    "description": "Tool name."
+  },
+  "toolUnlockShort": {
+    "message": "Remove password protection when you know the password.",
+    "description": "Tool short description."
+  },
+  "popupOpenPdfOrFiles": {
+    "message": "Open PDF or files",
+    "description": "Primary open files button."
+  },
+  "popupUsePdfFromTab": {
+    "message": "Use PDF from this tab",
+    "description": "Import current tab PDF button."
+  },
+  "popupSearchTools": {
+    "message": "Search tools…",
+    "description": "Search tools placeholder and aria label."
+  },
+  "popupRecent": {
+    "message": "Recent",
+    "description": "Recent tools heading."
+  },
+  "popupResults": {
+    "message": "Results",
+    "description": "Search results heading."
+  },
+  "popupPrivacyLine": {
+    "message": "Processed on this device. Files are not uploaded.",
+    "description": "Popup privacy message."
+  },
+  "popupSettingsAbout": {
+    "message": "Settings & About",
+    "description": "Footer settings/about link."
+  },
+  "feedbackTitle": {
+    "message": "Send feedback",
+    "description": "Feedback modal title."
+  },
+  "feedbackSubtitle": {
+    "message": "Help improve UnlimitedPDF",
+    "description": "Feedback modal subtitle."
+  },
+  "feedbackEmptyError": {
+    "message": "Please describe your feedback.",
+    "description": "Feedback validation error."
+  },
+  "feedbackRequestFailed": {
+    "message": "Request failed",
+    "description": "Internal feedback request error."
+  },
+  "feedbackSendError": {
+    "message": "Could not send feedback. Please try again.",
+    "description": "Feedback send error."
+  },
+  "feedbackSuccess": {
+    "message": "Thanks — your feedback was sent.",
+    "description": "Feedback success message."
+  },
+  "feedbackTypeLabel": {
+    "message": "Feedback type",
+    "description": "Feedback type field label."
+  },
+  "feedbackTypeBug": {
+    "message": "Bug report",
+    "description": "Bug report option."
+  },
+  "feedbackTypeSuggestion": {
+    "message": "Suggestion",
+    "description": "Suggestion option."
+  },
+  "feedbackTypePraise": {
+    "message": "Praise",
+    "description": "Praise option."
+  },
+  "feedbackTypeOther": {
+    "message": "Other",
+    "description": "Other option."
+  },
+  "feedbackDescriptionLabel": {
+    "message": "Description",
+    "description": "Feedback description field label."
+  },
+  "feedbackDescriptionPlaceholder": {
+    "message": "Describe your feedback…",
+    "description": "Feedback textarea placeholder."
+  },
+  "feedbackHoneypot": {
+    "message": "Leave this empty",
+    "description": "Hidden anti-spam field label."
+  },
+  "feedbackSending": {
+    "message": "Sending…",
+    "description": "Feedback submitting label."
+  },
+  "feedbackSend": {
+    "message": "Send feedback",
+    "description": "Feedback submit button."
+  },
+  "optionsTitle": {
+    "message": "UnlimitedPDF settings",
+    "description": "Options page heading."
+  },
+  "optionsVersionInfo": {
+    "message": "Version $1 · Manifest V3 · local-only",
+    "description": "Options version line."
+  },
+  "optionsPreferences": {
+    "message": "Preferences",
+    "description": "Preferences section heading."
+  },
+  "optionsRememberRecentTools": {
+    "message": "Remember recent tools",
+    "description": "Setting label."
+  },
+  "optionsRememberRecentToolsDesc": {
+    "message": "Keeps a short list of tool names you used (never filenames or content) so the popup can show them.",
+    "description": "Setting description."
+  },
+  "optionsDefaultExportResolution": {
+    "message": "Default export resolution",
+    "description": "Setting label."
+  },
+  "optionsDefaultExportResolutionDesc": {
+    "message": "Used as the starting DPI for PDF→image exports.",
+    "description": "Setting description."
+  },
+  "optionsCrashRecovery": {
+    "message": "Crash recovery",
+    "description": "Setting label."
+  },
+  "optionsCrashRecoveryDesc": {
+    "message": "Off by default. If enabled, an interrupted session could be recovered from local storage. UnlimitedPDF does not keep documents after a session unless this is on.",
+    "description": "Setting description."
+  },
+  "optionsOptionalFeature": {
+    "message": "Optional feature",
+    "description": "Optional feature section heading."
+  },
+  "optionsContextMenuLabel": {
+    "message": "“Open link in UnlimitedPDF” menu",
+    "description": "Context menu setting label."
+  },
+  "optionsContextMenuDesc": {
+    "message": "Adds a right-click entry on PDF links. Requires the optional contextMenus permission, requested only when you turn this on.",
+    "description": "Context menu setting description."
+  },
+  "optionsPrivacy": {
+    "message": "Privacy",
+    "description": "Privacy section heading."
+  },
+  "optionsPromiseLocal": {
+    "message": "No file is ever uploaded — all processing happens on your device.",
+    "description": "Privacy promise."
+  },
+  "optionsPromiseNoTracking": {
+    "message": "No accounts, no analytics, no telemetry, no tracking.",
+    "description": "Privacy promise."
+  },
+  "optionsPromiseNoRecentDocs": {
+    "message": "No recent-document list; only tool names are remembered (optional).",
+    "description": "Privacy promise."
+  },
+  "optionsPromiseFutureDownloads": {
+    "message": "Model/language-pack downloads (future) never include your documents.",
+    "description": "Privacy promise."
+  },
+  "optionsClearAllLocalData": {
+    "message": "Clear all local data",
+    "description": "Clear settings button."
+  },
+  "optionsSettingsCleared": {
+    "message": "All local settings were cleared.",
+    "description": "Settings cleared status."
+  },
+  "optionsReadPrivacy": {
+    "message": "Read the full privacy policy.",
+    "description": "Privacy policy sentence."
+  },
+  "optionsPrivacyPolicy": {
+    "message": "Privacy policy",
+    "description": "Privacy policy link."
+  },
+  "optionsAbout": {
+    "message": "About",
+    "description": "About section heading."
+  },
+  "optionsAboutText": {
+    "message": "UnlimitedPDF is free and open source, part of the One Million Lines project. “Unlimited” means no product-enforced usage quota — real limits still come from your device’s memory and the size of your files.",
+    "description": "About paragraph."
+  },
+  "optionsSourceCode": {
+    "message": "Source code",
+    "description": "Source code link."
+  },
+  "optionsReportIssue": {
+    "message": "Report an issue",
+    "description": "Report issue link."
+  },
+  "workspaceDocumentMeta": {
+    "message": "$1 pages · $2",
+    "description": "Document page count and size."
+  },
+  "workspaceDocumentMetaOne": {
+    "message": "1 page · $1",
+    "description": "Single-page document size."
+  },
+  "workspaceUndo": {
+    "message": "Undo",
+    "description": "Undo button."
+  },
+  "workspaceRedo": {
+    "message": "Redo",
+    "description": "Redo button."
+  },
+  "workspaceDocumentProperties": {
+    "message": "Document properties",
+    "description": "Document properties dialog/button."
+  },
+  "workspaceClearWorkspace": {
+    "message": "Clear workspace",
+    "description": "Clear workspace button."
+  },
+  "workspaceViewSourceGithub": {
+    "message": "View source on GitHub",
+    "description": "GitHub link title."
+  },
+  "workspaceStatusPages": {
+    "message": "$1 pages",
+    "description": "Status bar page count."
+  },
+  "workspaceStatusPageOne": {
+    "message": "1 page",
+    "description": "Status bar one page."
+  },
+  "workspaceUnsavedChanges": {
+    "message": "unsaved changes",
+    "description": "Unsaved changes status."
+  },
+  "workspacePrivacyStatus": {
+    "message": "Local-only · files are not uploaded",
+    "description": "Workspace privacy status."
+  },
+  "workspaceToolsAria": {
+    "message": "Tools",
+    "description": "Tool rail aria label."
+  },
+  "startHeading": {
+    "message": "Open a PDF to get started",
+    "description": "Start screen heading."
+  },
+  "startInstruction": {
+    "message": "Drag & drop files here, or choose them. For Merge pick several PDFs; for Images to PDF pick images.",
+    "description": "Start screen instructions."
+  },
+  "startPrivacy": {
+    "message": "Everything runs on your device. Files are never uploaded.",
+    "description": "Start screen privacy note."
+  },
+  "builderAddPdfs": {
+    "message": "Add PDFs",
+    "description": "Add PDFs button."
+  },
+  "builderMergeEmpty": {
+    "message": "Add two or more PDFs. They will be combined top-to-bottom in this order.",
+    "description": "Empty merge builder message."
+  },
+  "builderFilePages": {
+    "message": "$1 pages · $2",
+    "description": "File row pages and size."
+  },
+  "builderFilePageOne": {
+    "message": "1 page · $1",
+    "description": "File row one page and size."
+  },
+  "builderAddImages": {
+    "message": "Add images",
+    "description": "Add images button."
+  },
+  "builderImagesEmpty": {
+    "message": "Add JPG, PNG or WebP images. Each becomes one page, in this order.",
+    "description": "Empty images builder message."
+  },
+  "pageGridAria": {
+    "message": "Document pages",
+    "description": "Page grid aria label."
+  },
+  "pageGridPage": {
+    "message": "Page $1",
+    "description": "Page card number."
+  },
+  "inspectorAria": {
+    "message": "Tool options",
+    "description": "Inspector aria label."
+  },
+  "organizeTargetSelected": {
+    "message": "$1 selected pages",
+    "description": "Selected pages target."
+  },
+  "organizeTargetSelectedOne": {
+    "message": "1 selected page",
+    "description": "Single selected page target."
+  },
+  "organizeTargetAll": {
+    "message": "all pages",
+    "description": "All pages target."
+  },
+  "organizeActingOn": {
+    "message": "Acting on $1. Click pages to select; changes preview live and can be undone.",
+    "description": "Organize panel help."
+  },
+  "organizeSelectAll": {
+    "message": "Select all",
+    "description": "Select all button."
+  },
+  "organizeClear": {
+    "message": "Clear",
+    "description": "Clear selection button."
+  },
+  "organizeLeft": {
+    "message": "Left",
+    "description": "Rotate left button."
+  },
+  "organizeRight": {
+    "message": "Right",
+    "description": "Rotate right button."
+  },
+  "organizeDuplicate": {
+    "message": "Duplicate",
+    "description": "Duplicate pages button."
+  },
+  "organizeDelete": {
+    "message": "Delete",
+    "description": "Delete pages button."
+  },
+  "organizeReverseOrder": {
+    "message": "Reverse order",
+    "description": "Reverse pages button."
+  },
+  "organizeApplySave": {
+    "message": "Apply changes & save",
+    "description": "Apply/save button."
+  },
+  "organizeMakeChange": {
+    "message": "Make a change to enable saving.",
+    "description": "No changes save hint."
+  },
+  "mergePanelSummary": {
+    "message": "$1 file(s), $2 pages total. Reorder in the list on the left.",
+    "description": "Merge panel summary."
+  },
+  "mergeFeatureLoss": {
+    "message": "Some advanced signatures, form scripts, embedded files or layers may not survive page copying.",
+    "description": "Feature-loss note."
+  },
+  "mergeButton": {
+    "message": "Merge $1 PDFs",
+    "description": "Merge action button."
+  },
+  "mergeAddAtLeastTwo": {
+    "message": "Add at least two PDFs.",
+    "description": "Merge validation hint."
+  },
+  "fieldPageSize": {
+    "message": "Page size",
+    "description": "Field label."
+  },
+  "fieldOrientation": {
+    "message": "Orientation",
+    "description": "Field label."
+  },
+  "fieldFit": {
+    "message": "Fit",
+    "description": "Field label."
+  },
+  "fieldMarginPt": {
+    "message": "Margin: $1 pt",
+    "description": "Range label."
+  },
+  "optionMatchImageSize": {
+    "message": "Match image size",
+    "description": "Page size option."
+  },
+  "optionAutoPerImage": {
+    "message": "Auto (per image)",
+    "description": "Orientation option."
+  },
+  "optionPortrait": {
+    "message": "Portrait",
+    "description": "Orientation option."
+  },
+  "optionLandscape": {
+    "message": "Landscape",
+    "description": "Orientation option."
+  },
+  "optionFitInsidePage": {
+    "message": "Fit inside page",
+    "description": "Fit option."
+  },
+  "optionFillPageMayCrop": {
+    "message": "Fill page (may crop)",
+    "description": "Fit option."
+  },
+  "imagesCreatePdf": {
+    "message": "Create PDF from $1 image(s)",
+    "description": "Images to PDF action."
+  },
+  "splitHowTo": {
+    "message": "How to split",
+    "description": "Split field label."
+  },
+  "splitExtractRange": {
+    "message": "Extract a page range → one PDF",
+    "description": "Split mode option."
+  },
+  "splitEveryPage": {
+    "message": "Split every page → one PDF each",
+    "description": "Split mode option."
+  },
+  "splitFixedGroups": {
+    "message": "Split into fixed-size groups",
+    "description": "Split mode option."
+  },
+  "splitAfterPages": {
+    "message": "Split after specific pages",
+    "description": "Split mode option."
+  },
+  "splitPagesToExtract": {
+    "message": "Pages to extract",
+    "description": "Field label."
+  },
+  "hintPageRanges": {
+    "message": "e.g. 1-3, 5, 8-end",
+    "description": "Page range hint."
+  },
+  "splitPagesPerFile": {
+    "message": "Pages per file",
+    "description": "Field label."
+  },
+  "splitCutAfterPages": {
+    "message": "Cut after pages",
+    "description": "Field label."
+  },
+  "hintCutAfterPages": {
+    "message": "e.g. 2, 5, 9",
+    "description": "Cut pages hint."
+  },
+  "splitPdf": {
+    "message": "Split PDF",
+    "description": "Split action."
+  },
+  "fieldText": {
+    "message": "Text",
+    "description": "Text field label."
+  },
+  "fieldFontSize": {
+    "message": "Font size",
+    "description": "Field label."
+  },
+  "fieldColor": {
+    "message": "Color",
+    "description": "Field label."
+  },
+  "fieldOpacity": {
+    "message": "Opacity: $1%",
+    "description": "Range label."
+  },
+  "fieldRotation": {
+    "message": "Rotation: $1°",
+    "description": "Range label."
+  },
+  "fieldFont": {
+    "message": "Font",
+    "description": "Field label."
+  },
+  "fieldPages": {
+    "message": "Pages",
+    "description": "Pages field label."
+  },
+  "hintBlankAll": {
+    "message": "Blank = all. e.g. 1-3, 5",
+    "description": "Page field hint."
+  },
+  "placeholderAllPages": {
+    "message": "all pages",
+    "description": "All pages placeholder."
+  },
+  "watermarkTile": {
+    "message": "Tile across the page",
+    "description": "Watermark tile option."
+  },
+  "watermarkAdd": {
+    "message": "Add watermark",
+    "description": "Watermark action."
+  },
+  "pageNumbersFormat": {
+    "message": "Format",
+    "description": "Page numbers format label."
+  },
+  "pageNumbersFormatHint": {
+    "message": "Use {n} and {total}",
+    "description": "Page numbers format hint."
+  },
+  "pageNumbersStartAt": {
+    "message": "Start at",
+    "description": "Page numbers start label."
+  },
+  "pageNumbersPosition": {
+    "message": "Position",
+    "description": "Position field label."
+  },
+  "positionTopLeft": {
+    "message": "top left",
+    "description": "Position option."
+  },
+  "positionTopCenter": {
+    "message": "top center",
+    "description": "Position option."
+  },
+  "positionTopRight": {
+    "message": "top right",
+    "description": "Position option."
+  },
+  "positionBottomLeft": {
+    "message": "bottom left",
+    "description": "Position option."
+  },
+  "positionBottomCenter": {
+    "message": "bottom center",
+    "description": "Position option."
+  },
+  "positionBottomRight": {
+    "message": "bottom right",
+    "description": "Position option."
+  },
+  "pageNumbersAdd": {
+    "message": "Add page numbers",
+    "description": "Page numbers action."
+  },
+  "pdfToImagesFormatAria": {
+    "message": "Image format",
+    "description": "Image format segmented control aria label."
+  },
+  "fieldResolution": {
+    "message": "Resolution",
+    "description": "Resolution field label."
+  },
+  "fieldQuality": {
+    "message": "Quality: $1%",
+    "description": "Quality range label."
+  },
+  "fieldJpegQuality": {
+    "message": "JPEG quality: $1%",
+    "description": "JPEG quality range label."
+  },
+  "pdfToImagesExport": {
+    "message": "Export images",
+    "description": "Export images action."
+  },
+  "extractTextDesc": {
+    "message": "Extracts the selectable text from every page in reading order, as a .txt file. Scanned pages without a text layer will need OCR (coming later).",
+    "description": "Extract text description."
+  },
+  "extractTextButton": {
+    "message": "Extract text",
+    "description": "Extract text action."
+  },
+  "optimizeDesc": {
+    "message": "Repacks the file with object streams. Savings can be small or zero — the original is always kept.",
+    "description": "Optimize description."
+  },
+  "optimizeRemoveMetadata": {
+    "message": "Also remove metadata (title, author, dates)",
+    "description": "Remove metadata checkbox."
+  },
+  "optimizeButton": {
+    "message": "Optimize",
+    "description": "Optimize action."
+  },
+  "compressButton": {
+    "message": "Compress",
+    "description": "Compress action."
+  },
+  "protectDesc": {
+    "message": "Encrypts the PDF with AES-256. Anyone opening the file will need this password. A distinct owner password is generated automatically. The original file is always kept.",
+    "description": "Protect description."
+  },
+  "fieldPassword": {
+    "message": "Password",
+    "description": "Password field label."
+  },
+  "fieldConfirmPassword": {
+    "message": "Confirm password",
+    "description": "Confirm password field label."
+  },
+  "protectHidePassword": {
+    "message": "Hide password",
+    "description": "Hide password aria label."
+  },
+  "protectShowPassword": {
+    "message": "Show password",
+    "description": "Show password aria label."
+  },
+  "protectMismatch": {
+    "message": "Passwords do not match.",
+    "description": "Password mismatch error."
+  },
+  "protectButton": {
+    "message": "Protect PDF",
+    "description": "Protect action."
+  },
+  "unlockDesc": {
+    "message": "Removes password protection if you know the password. Creates a new, unprotected copy. The original password-protected file is always kept.",
+    "description": "Unlock description."
+  },
+  "unlockButton": {
+    "message": "Unlock PDF",
+    "description": "Unlock action."
+  },
+  "propTitle": {
+    "message": "Title",
+    "description": "Document property label."
+  },
+  "propAuthor": {
+    "message": "Author",
+    "description": "Document property label."
+  },
+  "propSubject": {
+    "message": "Subject",
+    "description": "Document property label."
+  },
+  "propKeywords": {
+    "message": "Keywords",
+    "description": "Document property label."
+  },
+  "propCreator": {
+    "message": "Creator",
+    "description": "Document property label."
+  },
+  "propProducer": {
+    "message": "Producer",
+    "description": "Document property label."
+  },
+  "propCreated": {
+    "message": "Created",
+    "description": "Document property label."
+  },
+  "propModified": {
+    "message": "Modified",
+    "description": "Document property label."
+  },
+  "propPdfVersion": {
+    "message": "PDF version",
+    "description": "Document property label."
+  },
+  "propPages": {
+    "message": "Pages",
+    "description": "Document property label."
+  },
+  "propFileSize": {
+    "message": "File size",
+    "description": "Document property label."
+  },
+  "propHasFormFields": {
+    "message": "Has form fields",
+    "description": "Document property label."
+  },
+  "resultAria": {
+    "message": "Result",
+    "description": "Result dialog aria label."
+  },
+  "resultInput": {
+    "message": "Input",
+    "description": "Result stat label."
+  },
+  "resultOutput": {
+    "message": "Output",
+    "description": "Result stat label."
+  },
+  "resultSaved": {
+    "message": "Saved",
+    "description": "Result stat label."
+  },
+  "resultChange": {
+    "message": "Change",
+    "description": "Result stat label."
+  },
+  "resultSummary": {
+    "message": "Done in $1 · $2 file(s) · original file untouched.",
+    "description": "Result summary."
+  },
+  "resultStatusSaved": {
+    "message": "Saved.",
+    "description": "Save status."
+  },
+  "resultStatusZipSaved": {
+    "message": "ZIP saved.",
+    "description": "ZIP save status."
+  },
+  "resultStatusFolderSaved": {
+    "message": "Saved $1 files to the chosen folder.",
+    "description": "Folder save status."
+  },
+  "resultDownloadZip": {
+    "message": "Download ZIP",
+    "description": "Download ZIP button."
+  },
+  "resultSaveAllFolder": {
+    "message": "Save all to folder…",
+    "description": "Save folder button."
+  },
+  "resultSaveFile": {
+    "message": "Save file",
+    "description": "Save file button."
+  },
+  "progressAria": {
+    "message": "Processing",
+    "description": "Progress dialog aria label."
+  },
+  "progressWorking": {
+    "message": "Working…",
+    "description": "Progress working label."
+  },
+  "errorProblemAria": {
+    "message": "Problem",
+    "description": "Error dialog aria label."
+  },
+  "errorCantComplete": {
+    "message": "Can’t complete that",
+    "description": "Error dialog title."
+  },
+  "errorTechnicalDetails": {
+    "message": "Technical details",
+    "description": "Error details summary."
+  },
+  "importAria": {
+    "message": "Import from tab",
+    "description": "Import dialog aria label."
+  },
+  "importTitle": {
+    "message": "Import PDF from this tab?",
+    "description": "Import dialog title."
+  },
+  "importMessage": {
+    "message": "UnlimitedPDF will fetch the PDF from $1 and process it entirely on your device. You may be asked to grant temporary access to that one site.",
+    "description": "Import dialog message."
+  },
+  "importPdf": {
+    "message": "Import PDF",
+    "description": "Import action."
+  },
+  "errorChoosePdfImage": {
+    "message": "Please choose a PDF or image file (PDF, JPG, PNG, WebP).",
+    "description": "File type validation error."
+  },
+  "warnHugeFile": {
+    "message": "This is a very large file — success depends on your device and the operation.",
+    "description": "Huge file warning."
+  },
+  "warnLargeFile": {
+    "message": "Large file: heavy operations run in a slower, memory-careful mode.",
+    "description": "Large file warning."
+  },
+  "errorPasswordProtectedOpen": {
+    "message": "This PDF is password-protected and cannot be opened in this version.",
+    "description": "Password protected open error."
+  },
+  "errorPdfCouldNotOpen": {
+    "message": "This PDF could not be opened. It may be damaged or unsupported.",
+    "description": "PDF open error."
+  },
+  "errorAddValidMergePdfs": {
+    "message": "Add valid, unencrypted PDF files to merge.",
+    "description": "Merge input error."
+  },
+  "errorResponseNotPdf": {
+    "message": "The response was not a PDF.",
+    "description": "Import response error."
+  },
+  "errorCannotImportTab": {
+    "message": "This PDF could not be imported from the tab. Download it, then open the file here.",
+    "description": "Import tab error."
+  },
+  "errorCannotDeleteEveryPage": {
+    "message": "You cannot delete every page. Keep at least one.",
+    "description": "Delete pages error."
+  },
+  "toastCancelled": {
+    "message": "Cancelled.",
+    "description": "Cancelled toast."
+  },
+  "jobApplyingPageChanges": {
+    "message": "Applying page changes",
+    "description": "Job label."
+  },
+  "jobMergingPdfs": {
+    "message": "Merging PDFs",
+    "description": "Job label."
+  },
+  "jobBuildingPdfImages": {
+    "message": "Building PDF from images",
+    "description": "Job label."
+  },
+  "jobSplittingPdf": {
+    "message": "Splitting PDF",
+    "description": "Job label."
+  },
+  "jobAddingWatermark": {
+    "message": "Adding watermark",
+    "description": "Job label."
+  },
+  "jobAddingPageNumbers": {
+    "message": "Adding page numbers",
+    "description": "Job label."
+  },
+  "jobOptimizingPdf": {
+    "message": "Optimizing PDF",
+    "description": "Job label."
+  },
+  "jobExtractingText": {
+    "message": "Extracting text",
+    "description": "Job label."
+  },
+  "jobRenderingPagesImages": {
+    "message": "Rendering pages to images",
+    "description": "Job label."
+  },
+  "jobCompressingRaster": {
+    "message": "Compressing (rasterizing pages)",
+    "description": "Job label."
+  },
+  "jobProtectingPdf": {
+    "message": "Protecting PDF with AES-256…",
+    "description": "Job label."
+  },
+  "jobRemovingPassword": {
+    "message": "Removing password protection…",
+    "description": "Job label."
+  },
+  "resultOrganizedPdf": {
+    "message": "Organized PDF",
+    "description": "Result title."
+  },
+  "resultMergedPdf": {
+    "message": "Merged PDF",
+    "description": "Result title."
+  },
+  "resultImagesPdf": {
+    "message": "Images → PDF",
+    "description": "Result title."
+  },
+  "resultSplitFiles": {
+    "message": "Split into $1 files",
+    "description": "Split result title."
+  },
+  "resultSplitFileOne": {
+    "message": "Split into 1 file",
+    "description": "Split result title singular."
+  },
+  "resultWatermarkedPdf": {
+    "message": "Watermarked PDF",
+    "description": "Result title."
+  },
+  "resultNumberedPdf": {
+    "message": "Numbered PDF",
+    "description": "Result title."
+  },
+  "resultOptimizedPdf": {
+    "message": "Optimized PDF",
+    "description": "Result title."
+  },
+  "resultExtractedText": {
+    "message": "Extracted text",
+    "description": "Result title."
+  },
+  "resultImageFiles": {
+    "message": "$1 images",
+    "description": "Image export result title."
+  },
+  "resultImageFileOne": {
+    "message": "1 image",
+    "description": "Image export result title singular."
+  },
+  "resultCompressedPdf": {
+    "message": "Compressed PDF",
+    "description": "Result title."
+  },
+  "resultProtectedPdf": {
+    "message": "Protected PDF",
+    "description": "Result title."
+  },
+  "resultUnlockedPdf": {
+    "message": "Unlocked PDF",
+    "description": "Result title."
+  },
+  "noteAlreadyOptimized": {
+    "message": "This file was already well optimized — the output is not smaller, so keep the original.",
+    "description": "Optimization note."
+  },
+  "noteMetadataRemoved": {
+    "message": "Document metadata (title, author, dates, etc.) was removed.",
+    "description": "Metadata note."
+  },
+  "noteNoSelectableText": {
+    "message": "No selectable text was found. This looks like a scanned document — OCR (coming later) would be needed.",
+    "description": "Extract text note."
+  },
+  "noteRasterCompression": {
+    "message": "Raster compression replaced pages with images: selectable text, links, forms, annotations and accessibility are lost. The original is untouched.",
+    "description": "Raster compression note."
+  },
+  "noteRasterNotSmaller": {
+    "message": "The result is not smaller than the original at these settings — keep the original and try a lower DPI/quality.",
+    "description": "Raster not smaller note."
+  },
+  "notePasswordProtected": {
+    "message": "AES-256 password protection applied. Anyone opening the file will need the password you set.",
+    "description": "Protect result note."
+  },
+  "notePasswordNoRecovery": {
+    "message": "Keep the password safe — there is no recovery mechanism for forgotten passwords.",
+    "description": "Protect result note."
+  },
+  "notePasswordRemoved": {
+    "message": "Password protection removed. The output is an unprotected PDF — store it carefully.",
+    "description": "Unlock result note."
+  },
+  "errorNoDocumentOpen": {
+    "message": "No document is open.",
+    "description": "No document error."
+  },
+  "errorNoPagesDocument": {
+    "message": "The document has no pages.",
+    "description": "Range parse error."
+  },
+  "errorEnterPageRange": {
+    "message": "Enter at least one page or range.",
+    "description": "Range parse error."
+  },
+  "errorInvalidPageRange": {
+    "message": "$1 is not a valid page range.",
+    "description": "Range parse error."
+  },
+  "errorNotPageNumber": {
+    "message": "$1 contains a value that is not a page number.",
+    "description": "Range parse error."
+  },
+  "errorPageOutOfRange": {
+    "message": "Page $1 is out of range (document has $2 pages).",
+    "description": "Range parse error."
+  },
+  "errorPageOutOfRangeOne": {
+    "message": "Page $1 is out of range (document has 1 page).",
+    "description": "Range parse error singular."
+  },
+  "errorFileEmpty": {
+    "message": "$1 is empty.",
+    "description": "Validation error."
+  },
+  "errorPdfTooLarge": {
+    "message": "$1 is too large to process safely in the browser.",
+    "description": "Validation error."
+  },
+  "errorInvalidPdfHeader": {
+    "message": "$1 is not a valid PDF (missing %PDF header).",
+    "description": "Validation error."
+  },
+  "errorImageTooLarge": {
+    "message": "$1 is too large to process safely.",
+    "description": "Validation error."
+  },
+  "errorUnsupportedImage": {
+    "message": "$1 is not a supported image (use JPEG, PNG or WebP).",
+    "description": "Validation error."
+  },
+  "errorUnsupportedImageType": {
+    "message": "Unsupported image type for $1.",
+    "description": "Images to PDF error."
+  },
+  "errorAddAtLeastOneImage": {
+    "message": "Add at least one image.",
+    "description": "Images to PDF error."
+  },
+  "errorAddAtLeastOnePdf": {
+    "message": "Add at least one PDF to merge.",
+    "description": "Merge error."
+  },
+  "errorInputNoPage": {
+    "message": "$1 has no page $2.",
+    "description": "Merge error."
+  },
+  "errorMergedNoPages": {
+    "message": "The merged document would have no pages.",
+    "description": "Merge error."
+  },
+  "errorDocumentNoPagesKeepOne": {
+    "message": "The document would have no pages. Keep at least one page.",
+    "description": "Compile error."
+  },
+  "errorPasswordProtectedUnsupported": {
+    "message": "This PDF is password-protected. Opening or unlocking encrypted PDFs is not available in this version.",
+    "description": "PDF load error."
+  },
+  "errorPdfCouldNotRead": {
+    "message": "This PDF could not be read. It may be damaged or use a feature this version does not support.",
+    "description": "PDF load error."
+  },
+  "errorEnterWatermarkText": {
+    "message": "Enter watermark text.",
+    "description": "Watermark validation error."
+  },
+  "errorNothingToSplit": {
+    "message": "Nothing to split with the current settings.",
+    "description": "Split validation error."
+  },
+  "errorUnknownQpdfOperation": {
+    "message": "Unknown QPDF operation.",
+    "description": "Worker validation error."
+  },
+  "errorIncorrectPassword": {
+    "message": "Incorrect password. Please check and try again.",
+    "description": "QPDF error."
+  },
+  "errorNotPasswordProtected": {
+    "message": "This PDF is not password-protected, so there is nothing to unlock.",
+    "description": "QPDF error."
+  },
+  "errorPdfCouldNotReadShort": {
+    "message": "This PDF could not be read. It may be damaged or unsupported.",
+    "description": "QPDF error."
+  },
+  "errorPdfProcessingFailed": {
+    "message": "PDF processing failed: $1",
+    "description": "QPDF error."
+  },
+  "errorEnterProtectPassword": {
+    "message": "Enter a password to protect the PDF.",
+    "description": "QPDF validation error."
+  },
+  "errorEnterUnlockPassword": {
+    "message": "Enter the password to unlock the PDF.",
+    "description": "QPDF validation error."
+  },
+  "errorCannotDecodeImage": {
+    "message": "Cannot decode image.",
+    "description": "Image decoding error."
+  },
+  "netImportNotAuthorized": {
+    "message": "This URL was not explicitly authorized for import. Document processing is offline-only.",
+    "description": "Network guard reason."
+  },
+  "netImportAuthorized": {
+    "message": "User-authorized active-tab PDF import.",
+    "description": "Network guard reason."
+  },
+  "preflightCanvasSide": {
+    "message": "Requested size $1×$2px exceeds the $3px canvas limit.",
+    "description": "Canvas warning."
+  },
+  "preflightCanvasArea": {
+    "message": "Requested area $1 MP exceeds the safe canvas area.",
+    "description": "Canvas warning."
+  },
+  "errorPageDoesNotExist": {
+    "message": "Page $1 does not exist.",
+    "description": "Split validation error."
+  },
+  "errorUnexpected": {
+    "message": "Unexpected error.",
+    "description": "Unexpected error fallback."
+  },
+  "errorServerResponded": {
+    "message": "Server responded $1",
+    "description": "HTTP import error detail."
+  },
+  "errorOperationCancelled": {
+    "message": "Operation cancelled.",
+    "description": "Cancellation error."
+  },
+  "errorBlockedNetworkRequest": {
+    "message": "Blocked network request: $1",
+    "description": "Network guard error."
+  },
+  "errorFailedLoadQpdf": {
+    "message": "Failed to load qpdf.wasm: $1",
+    "description": "QPDF load error."
+  },
+  "errorCanvasContextUnavailable": {
+    "message": "Canvas 2D context unavailable.",
+    "description": "Canvas render error."
+  },
+  "paperA4": {
+    "message": "A4",
+    "description": "Paper size option."
+  },
+  "paperLetter": {
+    "message": "Letter",
+    "description": "Paper size option."
+  },
+  "paperLegal": {
+    "message": "Legal",
+    "description": "Paper size option."
+  },
+  "watermarkDefaultText": {
+    "message": "DRAFT",
+    "description": "Default watermark text."
+  }
+}

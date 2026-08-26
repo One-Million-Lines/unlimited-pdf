@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'preact/hooks';
 import { Icon } from '../shared/icons';
 import { APP_VERSION } from '../../config/version';
+import { t } from '../../shared/i18n';
 import {
   loadSettings,
   updateSettings,
@@ -39,7 +40,7 @@ export function OptionsApp() {
 
   const clearAll = async () => {
     setSettings(await resetSettings());
-    setStatus('All local settings were cleared.');
+    setStatus(t('optionsSettingsCleared'));
     setTimeout(() => setStatus(null), 2600);
   };
 
@@ -48,23 +49,23 @@ export function OptionsApp() {
       <div class="opt-head">
         <div class="opt-logo" aria-hidden="true"><Icon name="file" size={22} /></div>
         <div>
-          <h1>Unlimited<span>PDF</span> settings</h1>
-          <div class="ver">Version {APP_VERSION} · Manifest V3 · local-only</div>
+          <h1>{t('optionsTitle')}</h1>
+          <div class="ver">{t('optionsVersionInfo', APP_VERSION)}</div>
         </div>
       </div>
 
       <section class="card" style="padding:4px 4px;">
-        <h2 style="padding:12px 16px 0;">Preferences</h2>
+        <h2 style="padding:12px 16px 0;">{t('optionsPreferences')}</h2>
         <Toggle
-          label="Remember recent tools"
-          desc="Keeps a short list of tool names you used (never filenames or content) so the popup can show them."
+          label={t('optionsRememberRecentTools')}
+          desc={t('optionsRememberRecentToolsDesc')}
           checked={settings.rememberRecentTools}
           onChange={(v) => void patch({ rememberRecentTools: v, recentTools: v ? settings.recentTools : [] })}
         />
         <div class="setting">
           <div class="txt">
-            <div class="t">Default export resolution</div>
-            <div class="d">Used as the starting DPI for PDF→image exports.</div>
+            <div class="t">{t('optionsDefaultExportResolution')}</div>
+            <div class="d">{t('optionsDefaultExportResolutionDesc')}</div>
           </div>
           <select
             value={settings.defaultDpi}
@@ -74,55 +75,53 @@ export function OptionsApp() {
           </select>
         </div>
         <Toggle
-          label="Crash recovery"
-          desc="Off by default. If enabled, an interrupted session could be recovered from local storage. UnlimitedPDF does not keep documents after a session unless this is on."
+          label={t('optionsCrashRecovery')}
+          desc={t('optionsCrashRecoveryDesc')}
           checked={settings.crashRecoveryEnabled}
           onChange={(v) => void patch({ crashRecoveryEnabled: v })}
         />
       </section>
 
       <section class="card" style="padding:4px 4px;">
-        <h2 style="padding:12px 16px 0;">Optional feature</h2>
+        <h2 style="padding:12px 16px 0;">{t('optionsOptionalFeature')}</h2>
         <Toggle
-          label="“Open link in UnlimitedPDF” menu"
-          desc="Adds a right-click entry on PDF links. Requires the optional contextMenus permission, requested only when you turn this on."
+          label={t('optionsContextMenuLabel')}
+          desc={t('optionsContextMenuDesc')}
           checked={contextMenu}
           onChange={(v) => void toggleContextMenu(v)}
         />
       </section>
 
       <section class="card" style="padding:16px;">
-        <h2>Privacy</h2>
+        <h2>{t('optionsPrivacy')}</h2>
         <ul class="promise-list">
           {[
-            'No file is ever uploaded — all processing happens on your device.',
-            'No accounts, no analytics, no telemetry, no tracking.',
-            'No recent-document list; only tool names are remembered (optional).',
-            'Model/language-pack downloads (future) never include your documents.',
+            t('optionsPromiseLocal'),
+            t('optionsPromiseNoTracking'),
+            t('optionsPromiseNoRecentDocs'),
+            t('optionsPromiseFutureDownloads'),
           ].map((t) => (
             <li key={t}><Icon name="check" size={15} /> {t}</li>
           ))}
         </ul>
         <div class="row" style="margin-top:12px; gap:8px;">
-          <button class="btn btn-danger" onClick={() => void clearAll()}><Icon name="trash" size={15} /> Clear all local data</button>
+          <button class="btn btn-danger" onClick={() => void clearAll()}><Icon name="trash" size={15} /> {t('optionsClearAllLocalData')}</button>
           {status && <span class="small" style="color:var(--ok);">{status}</span>}
         </div>
         <p class="small muted" style="margin-top:10px;">
-          Read the full <a class="link" href={PRIVACY_URL} target="_blank" rel="noopener noreferrer">privacy policy</a>.
+          <a class="link" href={PRIVACY_URL} target="_blank" rel="noopener noreferrer">{t('optionsReadPrivacy')}</a>
         </p>
       </section>
 
       <section class="card" style="padding:16px;">
-        <h2>About</h2>
+        <h2>{t('optionsAbout')}</h2>
         <p class="small muted">
-          UnlimitedPDF is free and open source, part of the{' '}
-          <a class="link" href="https://onemillionlines.com" target="_blank" rel="noopener noreferrer">One Million Lines</a> project.
-          “Unlimited” means no product-enforced usage quota — real limits still come from your device’s memory and the size of your files.
+          {t('optionsAboutText')}
         </p>
         <div class="row" style="gap:14px; margin-top:8px;">
-          <a class="link" href={GITHUB_URL} target="_blank" rel="noopener noreferrer">Source code</a>
-          <a class="link" href={`${GITHUB_URL}/issues`} target="_blank" rel="noopener noreferrer">Report an issue</a>
-          <a class="link" href={PRIVACY_URL} target="_blank" rel="noopener noreferrer">Privacy policy</a>
+          <a class="link" href={GITHUB_URL} target="_blank" rel="noopener noreferrer">{t('optionsSourceCode')}</a>
+          <a class="link" href={`${GITHUB_URL}/issues`} target="_blank" rel="noopener noreferrer">{t('optionsReportIssue')}</a>
+          <a class="link" href={PRIVACY_URL} target="_blank" rel="noopener noreferrer">{t('optionsPrivacyPolicy')}</a>
         </div>
       </section>
     </div>

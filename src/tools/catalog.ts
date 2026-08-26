@@ -3,6 +3,7 @@
  * workspace render navigation strictly from this list, so no unfinished tool is
  * ever exposed in production (spec §15, §21).
  */
+import { t } from '../shared/i18n';
 
 export type ToolCategory = 'Organize' | 'Convert' | 'Edit' | 'Optimize' | 'Secure';
 
@@ -21,101 +22,104 @@ export interface ToolDef {
   warning?: string;
 }
 
+function msg(key: string): string {
+  return t(key);
+}
+
 export const TOOLS: ToolDef[] = [
   {
     id: 'organize',
-    name: 'Organize pages',
-    short: 'Reorder, rotate, delete, duplicate and reverse pages.',
+    get name() { return msg('toolOrganizeName'); },
+    get short() { return msg('toolOrganizeShort'); },
     category: 'Organize',
     input: 'pdf',
     icon: 'grid',
   },
   {
     id: 'merge',
-    name: 'Merge PDFs',
-    short: 'Combine several PDFs into one, in any order.',
+    get name() { return msg('toolMergeName'); },
+    get short() { return msg('toolMergeShort'); },
     category: 'Organize',
     input: 'pdfs',
     icon: 'merge',
   },
   {
     id: 'split',
-    name: 'Split & extract',
-    short: 'Split into parts or extract page ranges.',
+    get name() { return msg('toolSplitName'); },
+    get short() { return msg('toolSplitShort'); },
     category: 'Organize',
     input: 'pdf',
     icon: 'split',
   },
   {
     id: 'images-to-pdf',
-    name: 'Images to PDF',
-    short: 'Turn JPG, PNG or WebP images into a PDF.',
+    get name() { return msg('toolImagesToPdfName'); },
+    get short() { return msg('toolImagesToPdfShort'); },
     category: 'Convert',
     input: 'images',
     icon: 'image',
   },
   {
     id: 'pdf-to-images',
-    name: 'PDF to images',
-    short: 'Export pages as JPG, PNG or WebP.',
+    get name() { return msg('toolPdfToImagesName'); },
+    get short() { return msg('toolPdfToImagesShort'); },
     category: 'Convert',
     input: 'pdf',
     icon: 'camera',
   },
   {
     id: 'extract-text',
-    name: 'Extract text',
-    short: 'Get the selectable text as a .txt file.',
+    get name() { return msg('toolExtractTextName'); },
+    get short() { return msg('toolExtractTextShort'); },
     category: 'Convert',
     input: 'pdf',
     icon: 'text',
   },
   {
     id: 'watermark',
-    name: 'Watermark',
-    short: 'Stamp text across pages with adjustable opacity.',
+    get name() { return msg('toolWatermarkName'); },
+    get short() { return msg('toolWatermarkShort'); },
     category: 'Edit',
     input: 'pdf',
     icon: 'stamp',
   },
   {
     id: 'page-numbers',
-    name: 'Page numbers',
-    short: 'Add page numbers with a custom format and position.',
+    get name() { return msg('toolPageNumbersName'); },
+    get short() { return msg('toolPageNumbersShort'); },
     category: 'Edit',
     input: 'pdf',
     icon: 'hash',
   },
   {
     id: 'optimize',
-    name: 'Optimize (lossless)',
-    short: 'Repack the file and optionally strip metadata.',
+    get name() { return msg('toolOptimizeName'); },
+    get short() { return msg('toolOptimizeShort'); },
     category: 'Optimize',
     input: 'pdf',
     icon: 'zap',
   },
   {
     id: 'compress',
-    name: 'Compress (raster)',
-    short: 'Strongly shrink by rasterizing pages.',
+    get name() { return msg('toolCompressName'); },
+    get short() { return msg('toolCompressShort'); },
     category: 'Optimize',
     input: 'pdf',
     icon: 'compress',
-    warning:
-      'Raster compression turns pages into images. Selectable text, links, forms, annotations and accessibility tags are lost. The original file is always kept.',
+    get warning() { return msg('toolCompressWarning'); },
   },
   {
     id: 'protect',
-    name: 'Protect PDF',
-    short: 'Add an AES-256 password. Anyone opening the file will need this password.',
+    get name() { return msg('toolProtectName'); },
+    get short() { return msg('toolProtectShort'); },
     category: 'Secure',
     input: 'pdf',
     icon: 'lock',
   },
   {
     id: 'unlock',
-    name: 'Unlock PDF',
-    short: 'Remove password protection when you know the password.',
+    get name() { return msg('toolUnlockName'); },
+    get short() { return msg('toolUnlockShort'); },
     category: 'Secure',
     input: 'pdf',
     icon: 'unlock',
@@ -123,6 +127,16 @@ export const TOOLS: ToolDef[] = [
 ];
 
 export const CATEGORIES: ToolCategory[] = ['Organize', 'Convert', 'Edit', 'Optimize', 'Secure'];
+
+export function categoryLabel(category: ToolCategory): string {
+  return t({
+    Organize: 'categoryOrganize',
+    Convert: 'categoryConvert',
+    Edit: 'categoryEdit',
+    Optimize: 'categoryOptimize',
+    Secure: 'categorySecure',
+  }[category]);
+}
 
 export function getTool(id: string): ToolDef | undefined {
   return TOOLS.find((t) => t.id === id);

@@ -1,4 +1,4 @@
-import { APP_VERSION, PRODUCT_NAME, PRODUCT_SHORT } from './version';
+import { APP_VERSION } from './version';
 
 /**
  * Typed Manifest V3 definition. Serialized to dist/manifest.json by
@@ -24,16 +24,16 @@ export function buildManifest(): Record<string, unknown> {
 
   return {
     manifest_version: 3,
-    name: PRODUCT_NAME,
-    short_name: PRODUCT_SHORT,
+    name: '__MSG_extName__',
+    short_name: '__MSG_extShortName__',
     version: APP_VERSION,
-    description:
-      'Merge, split, organize, convert, compress and annotate PDFs locally in Chrome. Free, open source, no uploads, no accounts.',
+    default_locale: 'en',
+    description: '__MSG_extDesc__',
     minimum_chrome_version: '116',
     icons,
     action: {
       default_popup: 'popup/index.html',
-      default_title: 'Open UnlimitedPDF',
+      default_title: '__MSG_actionTitle__',
       default_icon: icons,
     },
     background: {

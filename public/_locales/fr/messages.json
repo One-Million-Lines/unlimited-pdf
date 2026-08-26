@@ -1,0 +1,998 @@
+{
+  "extName": {
+    "message": "UnlimitedPDF — boîte à outils PDF privée"
+  },
+  "extShortName": {
+    "message": "UnlimitedPDF"
+  },
+  "extDesc": {
+    "message": "Fusionnez, divisez, organisez, convertissez et compressez des PDF localement dans Chrome. Gratuit, open source, sans upload."
+  },
+  "actionTitle": {
+    "message": "Ouvrir UnlimitedPDF"
+  },
+  "contextMenuOpenLink": {
+    "message": "Ouvrir le lien dans UnlimitedPDF"
+  },
+  "productSubtitle": {
+    "message": "Boîte à outils PDF privée"
+  },
+  "commonSettings": {
+    "message": "Paramètres"
+  },
+  "commonClose": {
+    "message": "Fermer"
+  },
+  "commonCancel": {
+    "message": "Annuler"
+  },
+  "commonDone": {
+    "message": "Terminé"
+  },
+  "commonOk": {
+    "message": "D’accord"
+  },
+  "commonSave": {
+    "message": "Enregistrer"
+  },
+  "commonRemove": {
+    "message": "Supprimer"
+  },
+  "commonMoveUp": {
+    "message": "Monter"
+  },
+  "commonMoveDown": {
+    "message": "Descendre"
+  },
+  "commonMoveEarlier": {
+    "message": "Avancer"
+  },
+  "commonMoveLater": {
+    "message": "Reculer"
+  },
+  "commonMoveLeft": {
+    "message": "Déplacer à gauche"
+  },
+  "commonMoveRight": {
+    "message": "Déplacer à droite"
+  },
+  "commonGitHub": {
+    "message": "GitHub"
+  },
+  "commonOpenSource": {
+    "message": "Code ouvert"
+  },
+  "commonFeedback": {
+    "message": "Avis"
+  },
+  "commonWeak": {
+    "message": "Faible"
+  },
+  "commonFair": {
+    "message": "Moyen"
+  },
+  "commonStrong": {
+    "message": "Fort"
+  },
+  "commonYes": {
+    "message": "Oui"
+  },
+  "commonNo": {
+    "message": "Non"
+  },
+  "categoryOrganize": {
+    "message": "Organiser"
+  },
+  "categoryConvert": {
+    "message": "Convertir"
+  },
+  "categoryEdit": {
+    "message": "Modifier"
+  },
+  "categoryOptimize": {
+    "message": "Optimiser"
+  },
+  "categorySecure": {
+    "message": "Sécurité"
+  },
+  "toolOrganizeName": {
+    "message": "Organiser les pages"
+  },
+  "toolOrganizeShort": {
+    "message": "Réorganisez, faites pivoter, supprimez, dupliquez et inversez les pages."
+  },
+  "toolMergeName": {
+    "message": "Fusionner des PDF"
+  },
+  "toolMergeShort": {
+    "message": "Combinez plusieurs PDF en un seul, dans l’ordre voulu."
+  },
+  "toolSplitName": {
+    "message": "Diviser et extraire"
+  },
+  "toolSplitShort": {
+    "message": "Divisez en parties ou extrayez des plages de pages."
+  },
+  "toolImagesToPdfName": {
+    "message": "Images en PDF"
+  },
+  "toolImagesToPdfShort": {
+    "message": "Transformez des images JPG, PNG ou WebP en PDF."
+  },
+  "toolPdfToImagesName": {
+    "message": "PDF en images"
+  },
+  "toolPdfToImagesShort": {
+    "message": "Exportez les pages en JPG, PNG ou WebP."
+  },
+  "toolExtractTextName": {
+    "message": "Extraire le texte"
+  },
+  "toolExtractTextShort": {
+    "message": "Obtenez le texte sélectionnable dans un fichier .txt."
+  },
+  "toolWatermarkName": {
+    "message": "Filigrane"
+  },
+  "toolWatermarkShort": {
+    "message": "Ajoutez du texte sur les pages avec une opacité réglable."
+  },
+  "toolPageNumbersName": {
+    "message": "Numéros de page"
+  },
+  "toolPageNumbersShort": {
+    "message": "Ajoutez des numéros de page avec format et position personnalisés."
+  },
+  "toolOptimizeName": {
+    "message": "Optimiser (sans perte)"
+  },
+  "toolOptimizeShort": {
+    "message": "Réemballe le fichier et peut supprimer les métadonnées."
+  },
+  "toolCompressName": {
+    "message": "Compresser (raster)"
+  },
+  "toolCompressShort": {
+    "message": "Réduit fortement en rastérisant les pages."
+  },
+  "toolCompressWarning": {
+    "message": "La compression raster transforme les pages en images. Texte sélectionnable, liens, formulaires, annotations et balises d’accessibilité sont perdus. Le fichier original est toujours conservé."
+  },
+  "toolProtectName": {
+    "message": "Protéger le PDF"
+  },
+  "toolProtectShort": {
+    "message": "Ajoutez un mot de passe AES-256. Toute personne ouvrant le fichier devra l’utiliser."
+  },
+  "toolUnlockName": {
+    "message": "Déverrouiller le PDF"
+  },
+  "toolUnlockShort": {
+    "message": "Retirez la protection par mot de passe si vous connaissez le mot de passe."
+  },
+  "popupOpenPdfOrFiles": {
+    "message": "Ouvrir un PDF ou des fichiers"
+  },
+  "popupUsePdfFromTab": {
+    "message": "Utiliser le PDF de cet onglet"
+  },
+  "popupSearchTools": {
+    "message": "Rechercher des outils…"
+  },
+  "popupRecent": {
+    "message": "Récents"
+  },
+  "popupResults": {
+    "message": "Résultats"
+  },
+  "popupPrivacyLine": {
+    "message": "Traitement sur cet appareil. Les fichiers ne sont pas envoyés."
+  },
+  "popupSettingsAbout": {
+    "message": "Paramètres et À propos"
+  },
+  "feedbackTitle": {
+    "message": "Envoyer un avis"
+  },
+  "feedbackSubtitle": {
+    "message": "Aidez à améliorer UnlimitedPDF"
+  },
+  "feedbackEmptyError": {
+    "message": "Décrivez votre avis."
+  },
+  "feedbackRequestFailed": {
+    "message": "La requête a échoué"
+  },
+  "feedbackSendError": {
+    "message": "Impossible d’envoyer l’avis. Réessayez."
+  },
+  "feedbackSuccess": {
+    "message": "Merci — votre avis a été envoyé."
+  },
+  "feedbackTypeLabel": {
+    "message": "Type d’avis"
+  },
+  "feedbackTypeBug": {
+    "message": "Rapport de bug"
+  },
+  "feedbackTypeSuggestion": {
+    "message": "Suggestion proposée"
+  },
+  "feedbackTypePraise": {
+    "message": "Compliment"
+  },
+  "feedbackTypeOther": {
+    "message": "Autre"
+  },
+  "feedbackDescriptionLabel": {
+    "message": "Description détaillée"
+  },
+  "feedbackDescriptionPlaceholder": {
+    "message": "Décrivez votre avis…"
+  },
+  "feedbackHoneypot": {
+    "message": "Laissez ce champ vide"
+  },
+  "feedbackSending": {
+    "message": "Envoi…"
+  },
+  "feedbackSend": {
+    "message": "Envoyer l’avis"
+  },
+  "optionsTitle": {
+    "message": "Paramètres d’UnlimitedPDF"
+  },
+  "optionsVersionInfo": {
+    "message": "Version $1 · Manifest V3 · local uniquement"
+  },
+  "optionsPreferences": {
+    "message": "Préférences"
+  },
+  "optionsRememberRecentTools": {
+    "message": "Mémoriser les outils récents"
+  },
+  "optionsRememberRecentToolsDesc": {
+    "message": "Conserve une courte liste des outils utilisés (jamais les noms ni le contenu des fichiers) pour les afficher dans le popup."
+  },
+  "optionsDefaultExportResolution": {
+    "message": "Résolution d’export par défaut"
+  },
+  "optionsDefaultExportResolutionDesc": {
+    "message": "DPI de départ pour les exports PDF→image."
+  },
+  "optionsCrashRecovery": {
+    "message": "Récupération après incident"
+  },
+  "optionsCrashRecoveryDesc": {
+    "message": "Désactivée par défaut. Si activée, une session interrompue pourrait être récupérée depuis le stockage local. UnlimitedPDF ne conserve pas les documents après une session sauf si cette option est activée."
+  },
+  "optionsOptionalFeature": {
+    "message": "Fonction facultative"
+  },
+  "optionsContextMenuLabel": {
+    "message": "Menu « Ouvrir le lien dans UnlimitedPDF »"
+  },
+  "optionsContextMenuDesc": {
+    "message": "Ajoute une entrée de clic droit sur les liens PDF. Requiert la permission facultative contextMenus, demandée seulement à l’activation."
+  },
+  "optionsPrivacy": {
+    "message": "Confidentialité"
+  },
+  "optionsPromiseLocal": {
+    "message": "Aucun fichier n’est envoyé — tout se traite sur votre appareil."
+  },
+  "optionsPromiseNoTracking": {
+    "message": "Pas de compte, d’analyse, de télémétrie ni de suivi."
+  },
+  "optionsPromiseNoRecentDocs": {
+    "message": "Pas de liste de documents récents ; seuls les noms d’outils sont mémorisés (facultatif)."
+  },
+  "optionsPromiseFutureDownloads": {
+    "message": "Les futurs téléchargements de modèles/langues n’incluront jamais vos documents."
+  },
+  "optionsClearAllLocalData": {
+    "message": "Effacer toutes les données locales"
+  },
+  "optionsSettingsCleared": {
+    "message": "Tous les paramètres locaux ont été effacés."
+  },
+  "optionsReadPrivacy": {
+    "message": "Lisez la politique de confidentialité complète."
+  },
+  "optionsPrivacyPolicy": {
+    "message": "Politique de confidentialité"
+  },
+  "optionsAbout": {
+    "message": "À propos"
+  },
+  "optionsAboutText": {
+    "message": "UnlimitedPDF est gratuit et open source, et fait partie du projet One Million Lines. « Unlimited » signifie sans quota imposé par le produit ; les vraies limites viennent de la mémoire de votre appareil et de la taille des fichiers."
+  },
+  "optionsSourceCode": {
+    "message": "Code source"
+  },
+  "optionsReportIssue": {
+    "message": "Signaler un problème"
+  },
+  "workspaceDocumentMeta": {
+    "message": "$1 p. · $2"
+  },
+  "workspaceDocumentMetaOne": {
+    "message": "1 p. · $1"
+  },
+  "workspaceUndo": {
+    "message": "Annuler"
+  },
+  "workspaceRedo": {
+    "message": "Rétablir"
+  },
+  "workspaceDocumentProperties": {
+    "message": "Propriétés du document"
+  },
+  "workspaceClearWorkspace": {
+    "message": "Vider l’espace de travail"
+  },
+  "workspaceViewSourceGithub": {
+    "message": "Voir la source sur GitHub"
+  },
+  "workspaceStatusPages": {
+    "message": "$1 p."
+  },
+  "workspaceStatusPageOne": {
+    "message": "1 p."
+  },
+  "workspaceUnsavedChanges": {
+    "message": "modifications non enregistrées"
+  },
+  "workspacePrivacyStatus": {
+    "message": "Local uniquement · fichiers non envoyés"
+  },
+  "workspaceToolsAria": {
+    "message": "Outils"
+  },
+  "startHeading": {
+    "message": "Ouvrez un PDF pour commencer"
+  },
+  "startInstruction": {
+    "message": "Glissez-déposez des fichiers ici, ou choisissez-les. Pour fusionner, sélectionnez plusieurs PDF ; pour images en PDF, sélectionnez des images."
+  },
+  "startPrivacy": {
+    "message": "Tout s’exécute sur votre appareil. Les fichiers ne sont jamais envoyés."
+  },
+  "builderAddPdfs": {
+    "message": "Ajouter des PDF"
+  },
+  "builderMergeEmpty": {
+    "message": "Ajoutez deux PDF ou plus. Ils seront combinés de haut en bas dans cet ordre."
+  },
+  "builderFilePages": {
+    "message": "$1 p. · $2"
+  },
+  "builderFilePageOne": {
+    "message": "1 p. · $1"
+  },
+  "builderAddImages": {
+    "message": "Ajouter des images"
+  },
+  "builderImagesEmpty": {
+    "message": "Ajoutez des images JPG, PNG ou WebP. Chacune devient une page, dans cet ordre."
+  },
+  "pageGridAria": {
+    "message": "Pages du document"
+  },
+  "pageGridPage": {
+    "message": "P. $1"
+  },
+  "inspectorAria": {
+    "message": "Options de l’outil"
+  },
+  "organizeTargetSelected": {
+    "message": "$1 pages sélectionnées"
+  },
+  "organizeTargetSelectedOne": {
+    "message": "1 page sélectionnée"
+  },
+  "organizeTargetAll": {
+    "message": "toutes les pages"
+  },
+  "organizeActingOn": {
+    "message": "Action sur $1. Cliquez sur les pages pour les sélectionner ; les modifications sont prévisualisées et peuvent être annulées."
+  },
+  "organizeSelectAll": {
+    "message": "Tout sélectionner"
+  },
+  "organizeClear": {
+    "message": "Effacer"
+  },
+  "organizeLeft": {
+    "message": "Gauche"
+  },
+  "organizeRight": {
+    "message": "Droite"
+  },
+  "organizeDuplicate": {
+    "message": "Dupliquer"
+  },
+  "organizeDelete": {
+    "message": "Supprimer"
+  },
+  "organizeReverseOrder": {
+    "message": "Inverser l’ordre"
+  },
+  "organizeApplySave": {
+    "message": "Appliquer et enregistrer"
+  },
+  "organizeMakeChange": {
+    "message": "Effectuez une modification pour activer l’enregistrement."
+  },
+  "mergePanelSummary": {
+    "message": "$1 fichier(s), $2 pages au total. Réordonnez dans la liste à gauche."
+  },
+  "mergeFeatureLoss": {
+    "message": "Certaines signatures avancées, scripts de formulaire, fichiers intégrés ou calques peuvent ne pas survivre à la copie des pages."
+  },
+  "mergeButton": {
+    "message": "Fusionner $1 PDF"
+  },
+  "mergeAddAtLeastTwo": {
+    "message": "Ajoutez au moins deux PDF."
+  },
+  "fieldPageSize": {
+    "message": "Taille de page"
+  },
+  "fieldOrientation": {
+    "message": "Sens"
+  },
+  "fieldFit": {
+    "message": "Ajustement"
+  },
+  "fieldMarginPt": {
+    "message": "Marge : $1 pt"
+  },
+  "optionMatchImageSize": {
+    "message": "Adapter à la taille de l’image"
+  },
+  "optionAutoPerImage": {
+    "message": "Auto (par image)"
+  },
+  "optionPortrait": {
+    "message": "Vertical"
+  },
+  "optionLandscape": {
+    "message": "Paysage"
+  },
+  "optionFitInsidePage": {
+    "message": "Contenir dans la page"
+  },
+  "optionFillPageMayCrop": {
+    "message": "Remplir la page (peut rogner)"
+  },
+  "imagesCreatePdf": {
+    "message": "Créer un PDF à partir de $1 image(s)"
+  },
+  "splitHowTo": {
+    "message": "Mode de division"
+  },
+  "splitExtractRange": {
+    "message": "Extraire une plage de pages → un PDF"
+  },
+  "splitEveryPage": {
+    "message": "Diviser chaque page → un PDF par page"
+  },
+  "splitFixedGroups": {
+    "message": "Diviser en groupes de taille fixe"
+  },
+  "splitAfterPages": {
+    "message": "Diviser après des pages précises"
+  },
+  "splitPagesToExtract": {
+    "message": "Pages à extraire"
+  },
+  "hintPageRanges": {
+    "message": "p. ex. 1-3, 5, 8-end"
+  },
+  "splitPagesPerFile": {
+    "message": "Pages par fichier"
+  },
+  "splitCutAfterPages": {
+    "message": "Couper après les pages"
+  },
+  "hintCutAfterPages": {
+    "message": "p. ex. 2, 5, 9"
+  },
+  "splitPdf": {
+    "message": "Diviser le PDF"
+  },
+  "fieldText": {
+    "message": "Texte"
+  },
+  "fieldFontSize": {
+    "message": "Taille de police"
+  },
+  "fieldColor": {
+    "message": "Couleur"
+  },
+  "fieldOpacity": {
+    "message": "Opacité : $1 %"
+  },
+  "fieldRotation": {
+    "message": "Rotation : $1°"
+  },
+  "fieldFont": {
+    "message": "Police"
+  },
+  "fieldPages": {
+    "message": "Pages à traiter"
+  },
+  "hintBlankAll": {
+    "message": "Vide = toutes. p. ex. 1-3, 5"
+  },
+  "placeholderAllPages": {
+    "message": "toutes les pages"
+  },
+  "watermarkTile": {
+    "message": "Répéter sur toute la page"
+  },
+  "watermarkAdd": {
+    "message": "Ajouter le filigrane"
+  },
+  "pageNumbersFormat": {
+    "message": "Mise en forme"
+  },
+  "pageNumbersFormatHint": {
+    "message": "Utilisez {n} et {total}"
+  },
+  "pageNumbersStartAt": {
+    "message": "Commencer à"
+  },
+  "pageNumbersPosition": {
+    "message": "Emplacement"
+  },
+  "positionTopLeft": {
+    "message": "haut gauche"
+  },
+  "positionTopCenter": {
+    "message": "haut centre"
+  },
+  "positionTopRight": {
+    "message": "haut droite"
+  },
+  "positionBottomLeft": {
+    "message": "bas gauche"
+  },
+  "positionBottomCenter": {
+    "message": "bas centre"
+  },
+  "positionBottomRight": {
+    "message": "bas droite"
+  },
+  "pageNumbersAdd": {
+    "message": "Ajouter les numéros de page"
+  },
+  "pdfToImagesFormatAria": {
+    "message": "Format d’image"
+  },
+  "fieldResolution": {
+    "message": "Résolution"
+  },
+  "fieldQuality": {
+    "message": "Qualité : $1 %"
+  },
+  "fieldJpegQuality": {
+    "message": "Qualité JPEG : $1 %"
+  },
+  "pdfToImagesExport": {
+    "message": "Exporter les images"
+  },
+  "extractTextDesc": {
+    "message": "Extrait le texte sélectionnable de chaque page dans l’ordre de lecture, en fichier .txt. Les pages scannées sans calque texte nécessiteront l’OCR (à venir)."
+  },
+  "extractTextButton": {
+    "message": "Extraire le texte"
+  },
+  "optimizeDesc": {
+    "message": "Réemballe le fichier avec des flux d’objets. Le gain peut être faible ou nul ; l’original est toujours conservé."
+  },
+  "optimizeRemoveMetadata": {
+    "message": "Supprimer aussi les métadonnées (titre, auteur, dates)"
+  },
+  "optimizeButton": {
+    "message": "Optimiser"
+  },
+  "compressButton": {
+    "message": "Compresser"
+  },
+  "protectDesc": {
+    "message": "Chiffre le PDF en AES-256. Toute personne ouvrant le fichier aura besoin de ce mot de passe. Un mot de passe propriétaire distinct est généré automatiquement. L’original est toujours conservé."
+  },
+  "fieldPassword": {
+    "message": "Mot de passe"
+  },
+  "fieldConfirmPassword": {
+    "message": "Confirmer le mot de passe"
+  },
+  "protectHidePassword": {
+    "message": "Masquer le mot de passe"
+  },
+  "protectShowPassword": {
+    "message": "Afficher le mot de passe"
+  },
+  "protectMismatch": {
+    "message": "Les mots de passe ne correspondent pas."
+  },
+  "protectButton": {
+    "message": "Protéger le PDF"
+  },
+  "unlockDesc": {
+    "message": "Retire la protection par mot de passe si vous le connaissez. Crée une nouvelle copie non protégée. Le fichier protégé original est toujours conservé."
+  },
+  "unlockButton": {
+    "message": "Déverrouiller le PDF"
+  },
+  "propTitle": {
+    "message": "Titre"
+  },
+  "propAuthor": {
+    "message": "Auteur"
+  },
+  "propSubject": {
+    "message": "Sujet"
+  },
+  "propKeywords": {
+    "message": "Mots-clés"
+  },
+  "propCreator": {
+    "message": "Créateur"
+  },
+  "propProducer": {
+    "message": "Producteur"
+  },
+  "propCreated": {
+    "message": "Créé"
+  },
+  "propModified": {
+    "message": "Modifié"
+  },
+  "propPdfVersion": {
+    "message": "Version PDF"
+  },
+  "propPages": {
+    "message": "Nombre de pages"
+  },
+  "propFileSize": {
+    "message": "Taille du fichier"
+  },
+  "propHasFormFields": {
+    "message": "Contient des champs de formulaire"
+  },
+  "resultAria": {
+    "message": "Résultat"
+  },
+  "resultInput": {
+    "message": "Entrée"
+  },
+  "resultOutput": {
+    "message": "Sortie"
+  },
+  "resultSaved": {
+    "message": "Économisé"
+  },
+  "resultChange": {
+    "message": "Variation"
+  },
+  "resultSummary": {
+    "message": "Terminé en $1 · $2 fichier(s) · original intact."
+  },
+  "resultStatusSaved": {
+    "message": "Enregistré."
+  },
+  "resultStatusZipSaved": {
+    "message": "ZIP enregistré."
+  },
+  "resultStatusFolderSaved": {
+    "message": "$1 fichiers enregistrés dans le dossier choisi."
+  },
+  "resultDownloadZip": {
+    "message": "Télécharger le ZIP"
+  },
+  "resultSaveAllFolder": {
+    "message": "Tout enregistrer dans un dossier…"
+  },
+  "resultSaveFile": {
+    "message": "Enregistrer le fichier"
+  },
+  "progressAria": {
+    "message": "Traitement"
+  },
+  "progressWorking": {
+    "message": "Traitement…"
+  },
+  "errorProblemAria": {
+    "message": "Problème"
+  },
+  "errorCantComplete": {
+    "message": "Impossible de terminer"
+  },
+  "errorTechnicalDetails": {
+    "message": "Détails techniques"
+  },
+  "importAria": {
+    "message": "Importer depuis l’onglet"
+  },
+  "importTitle": {
+    "message": "Importer le PDF depuis cet onglet ?"
+  },
+  "importMessage": {
+    "message": "UnlimitedPDF récupérera le PDF depuis $1 et le traitera entièrement sur votre appareil. Un accès temporaire à ce site peut vous être demandé."
+  },
+  "importPdf": {
+    "message": "Importer le PDF"
+  },
+  "errorChoosePdfImage": {
+    "message": "Choisissez un PDF ou une image (PDF, JPG, PNG, WebP)."
+  },
+  "warnHugeFile": {
+    "message": "Ce fichier est très volumineux : la réussite dépend de votre appareil et de l’opération."
+  },
+  "warnLargeFile": {
+    "message": "Fichier volumineux : les opérations lourdes utilisent un mode plus lent et économe en mémoire."
+  },
+  "errorPasswordProtectedOpen": {
+    "message": "Ce PDF est protégé par mot de passe et ne peut pas être ouvert dans cette version."
+  },
+  "errorPdfCouldNotOpen": {
+    "message": "Impossible d’ouvrir ce PDF. Il est peut-être endommagé ou non pris en charge."
+  },
+  "errorAddValidMergePdfs": {
+    "message": "Ajoutez des fichiers PDF valides et non chiffrés à fusionner."
+  },
+  "errorResponseNotPdf": {
+    "message": "La réponse n’était pas un PDF."
+  },
+  "errorCannotImportTab": {
+    "message": "Impossible d’importer ce PDF depuis l’onglet. Téléchargez-le, puis ouvrez le fichier ici."
+  },
+  "errorCannotDeleteEveryPage": {
+    "message": "Vous ne pouvez pas supprimer toutes les pages. Gardez-en au moins une."
+  },
+  "toastCancelled": {
+    "message": "Annulé."
+  },
+  "jobApplyingPageChanges": {
+    "message": "Application des modifications de pages"
+  },
+  "jobMergingPdfs": {
+    "message": "Fusion des PDF"
+  },
+  "jobBuildingPdfImages": {
+    "message": "Création du PDF à partir des images"
+  },
+  "jobSplittingPdf": {
+    "message": "Division du PDF"
+  },
+  "jobAddingWatermark": {
+    "message": "Ajout du filigrane"
+  },
+  "jobAddingPageNumbers": {
+    "message": "Ajout des numéros de page"
+  },
+  "jobOptimizingPdf": {
+    "message": "Optimisation du PDF"
+  },
+  "jobExtractingText": {
+    "message": "Extraction du texte"
+  },
+  "jobRenderingPagesImages": {
+    "message": "Rendu des pages en images"
+  },
+  "jobCompressingRaster": {
+    "message": "Compression (rastérisation des pages)"
+  },
+  "jobProtectingPdf": {
+    "message": "Protection du PDF en AES-256…"
+  },
+  "jobRemovingPassword": {
+    "message": "Suppression de la protection par mot de passe…"
+  },
+  "resultOrganizedPdf": {
+    "message": "PDF organisé"
+  },
+  "resultMergedPdf": {
+    "message": "PDF fusionné"
+  },
+  "resultImagesPdf": {
+    "message": "Images vers PDF"
+  },
+  "resultSplitFiles": {
+    "message": "Divisé en $1 fichiers"
+  },
+  "resultSplitFileOne": {
+    "message": "Divisé en 1 fichier"
+  },
+  "resultWatermarkedPdf": {
+    "message": "PDF filigrané"
+  },
+  "resultNumberedPdf": {
+    "message": "PDF numéroté"
+  },
+  "resultOptimizedPdf": {
+    "message": "PDF optimisé"
+  },
+  "resultExtractedText": {
+    "message": "Texte extrait"
+  },
+  "resultImageFiles": {
+    "message": "$1 image(s)"
+  },
+  "resultImageFileOne": {
+    "message": "Une image"
+  },
+  "resultCompressedPdf": {
+    "message": "PDF compressé"
+  },
+  "resultProtectedPdf": {
+    "message": "PDF protégé"
+  },
+  "resultUnlockedPdf": {
+    "message": "PDF déverrouillé"
+  },
+  "noteAlreadyOptimized": {
+    "message": "Ce fichier était déjà bien optimisé : la sortie n’est pas plus petite, gardez donc l’original."
+  },
+  "noteMetadataRemoved": {
+    "message": "Les métadonnées du document (titre, auteur, dates, etc.) ont été supprimées."
+  },
+  "noteNoSelectableText": {
+    "message": "Aucun texte sélectionnable trouvé. Cela ressemble à un document scanné ; l’OCR (à venir) serait nécessaire."
+  },
+  "noteRasterCompression": {
+    "message": "La compression raster a remplacé les pages par des images : texte sélectionnable, liens, formulaires, annotations et accessibilité sont perdus. L’original reste intact."
+  },
+  "noteRasterNotSmaller": {
+    "message": "Le résultat n’est pas plus petit que l’original avec ces réglages ; gardez l’original et essayez un DPI/une qualité plus faible."
+  },
+  "notePasswordProtected": {
+    "message": "La protection AES-256 par mot de passe a été appliquée. Toute personne ouvrant le fichier aura besoin du mot de passe défini."
+  },
+  "notePasswordNoRecovery": {
+    "message": "Conservez le mot de passe en lieu sûr : aucun mécanisme de récupération n’existe en cas d’oubli."
+  },
+  "notePasswordRemoved": {
+    "message": "La protection par mot de passe a été retirée. La sortie est un PDF non protégé ; stockez-la avec soin."
+  },
+  "errorNoDocumentOpen": {
+    "message": "Aucun document n’est ouvert."
+  },
+  "errorNoPagesDocument": {
+    "message": "Le document ne contient aucune page."
+  },
+  "errorEnterPageRange": {
+    "message": "Saisissez au moins une page ou plage."
+  },
+  "errorInvalidPageRange": {
+    "message": "$1 n’est pas une plage de pages valide."
+  },
+  "errorNotPageNumber": {
+    "message": "$1 contient une valeur qui n’est pas un numéro de page."
+  },
+  "errorPageOutOfRange": {
+    "message": "La page $1 est hors limites (le document contient $2 pages)."
+  },
+  "errorPageOutOfRangeOne": {
+    "message": "La page $1 est hors limites (le document contient 1 page)."
+  },
+  "errorFileEmpty": {
+    "message": "$1 est vide."
+  },
+  "errorPdfTooLarge": {
+    "message": "$1 est trop volumineux pour être traité en sécurité dans le navigateur."
+  },
+  "errorInvalidPdfHeader": {
+    "message": "$1 n’est pas un PDF valide (en-tête %PDF manquant)."
+  },
+  "errorImageTooLarge": {
+    "message": "$1 est trop volumineux pour être traité en sécurité."
+  },
+  "errorUnsupportedImage": {
+    "message": "$1 n’est pas une image prise en charge (utilisez JPEG, PNG ou WebP)."
+  },
+  "errorUnsupportedImageType": {
+    "message": "Type d’image non pris en charge pour $1."
+  },
+  "errorAddAtLeastOneImage": {
+    "message": "Ajoutez au moins une image."
+  },
+  "errorAddAtLeastOnePdf": {
+    "message": "Ajoutez au moins un PDF à fusionner."
+  },
+  "errorInputNoPage": {
+    "message": "$1 ne contient pas la page $2."
+  },
+  "errorMergedNoPages": {
+    "message": "Le document fusionné ne contiendrait aucune page."
+  },
+  "errorDocumentNoPagesKeepOne": {
+    "message": "Le document ne contiendrait aucune page. Gardez-en au moins une."
+  },
+  "errorPasswordProtectedUnsupported": {
+    "message": "Ce PDF est protégé par mot de passe. L’ouverture ou le déverrouillage des PDF chiffrés n’est pas disponible dans cette version."
+  },
+  "errorPdfCouldNotRead": {
+    "message": "Impossible de lire ce PDF. Il est peut-être endommagé ou utilise une fonction non prise en charge par cette version."
+  },
+  "errorEnterWatermarkText": {
+    "message": "Saisissez le texte du filigrane."
+  },
+  "errorNothingToSplit": {
+    "message": "Rien à diviser avec les réglages actuels."
+  },
+  "errorUnknownQpdfOperation": {
+    "message": "Opération QPDF inconnue."
+  },
+  "errorIncorrectPassword": {
+    "message": "Mot de passe incorrect. Vérifiez et réessayez."
+  },
+  "errorNotPasswordProtected": {
+    "message": "Ce PDF n’est pas protégé par mot de passe ; il n’y a donc rien à déverrouiller."
+  },
+  "errorPdfCouldNotReadShort": {
+    "message": "Impossible de lire ce PDF. Il est peut-être endommagé ou non pris en charge."
+  },
+  "errorPdfProcessingFailed": {
+    "message": "Échec du traitement du PDF : $1"
+  },
+  "errorEnterProtectPassword": {
+    "message": "Saisissez un mot de passe pour protéger le PDF."
+  },
+  "errorEnterUnlockPassword": {
+    "message": "Saisissez le mot de passe pour déverrouiller le PDF."
+  },
+  "errorCannotDecodeImage": {
+    "message": "Impossible de décoder l’image."
+  },
+  "netImportNotAuthorized": {
+    "message": "Cette URL n’a pas été explicitement autorisée à l’import. Le traitement des documents est hors ligne uniquement."
+  },
+  "netImportAuthorized": {
+    "message": "Import PDF depuis l’onglet actif autorisé par l’utilisateur."
+  },
+  "preflightCanvasSide": {
+    "message": "La taille demandée $1×$2 px dépasse la limite de canevas de $3 px."
+  },
+  "preflightCanvasArea": {
+    "message": "La surface demandée de $1 MP dépasse la surface de canevas sûre."
+  },
+  "errorPageDoesNotExist": {
+    "message": "La page $1 n’existe pas."
+  },
+  "errorUnexpected": {
+    "message": "Erreur inattendue."
+  },
+  "errorServerResponded": {
+    "message": "Le serveur a répondu $1"
+  },
+  "errorOperationCancelled": {
+    "message": "Opération annulée."
+  },
+  "errorBlockedNetworkRequest": {
+    "message": "Requête réseau bloquée : $1"
+  },
+  "errorFailedLoadQpdf": {
+    "message": "Impossible de charger qpdf.wasm : $1"
+  },
+  "errorCanvasContextUnavailable": {
+    "message": "Contexte Canvas 2D indisponible."
+  },
+  "paperA4": {
+    "message": "A4 (papier)"
+  },
+  "paperLetter": {
+    "message": "Lettre"
+  },
+  "paperLegal": {
+    "message": "Juridique"
+  },
+  "watermarkDefaultText": {
+    "message": "BROUILLON"
+  }
+}

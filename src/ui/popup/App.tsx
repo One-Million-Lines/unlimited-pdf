@@ -1,13 +1,14 @@
 import { useEffect, useMemo, useState } from 'preact/hooks';
 import { Icon } from '../shared/icons';
 import { buildWorkspaceUrl, looksLikePdfUrl } from '../shared/nav';
-import { CATEGORIES, TOOLS, toolsByCategory, getTool, type ToolDef } from '../../tools/catalog';
+import { CATEGORIES, TOOLS, toolsByCategory, getTool, categoryLabel, type ToolDef } from '../../tools/catalog';
 import { loadSettings } from '../../core/persistence/settings';
+import { t } from '../../shared/i18n';
+import { APP_VERSION } from '../../config/version';
 
 const GITHUB_URL = 'https://github.com/One-Million-Lines/unlimited-pdf';
 const FEEDBACK_API_URL = 'https://api.onemillionlines.com/api/extension-feedback';
 const FEEDBACK_EXTENSION = 'unlimited-pdf';
-const FEEDBACK_VERSION = '0.2.0';
 type FeedbackType = 'bug' | 'suggestion' | 'praise' | 'other';
 
 function openWorkspace(params: { tool?: string; importUrl?: string } = {}): void {
@@ -56,13 +57,13 @@ export function PopupApp() {
           <div class="popup-title">
             Unlimited<span>PDF</span>
           </div>
-          <div class="popup-sub">Private PDF toolbox</div>
+          <div class="popup-sub">{t('productSubtitle')}</div>
         </div>
         <div class="spacer" />
         <button
           class="btn btn-ghost btn-icon"
-          title="Settings"
-          aria-label="Settings"
+          title={t('commonSettings')}
+          aria-label={t('commonSettings')}
           onClick={() => chrome.runtime?.openOptionsPage?.()}
         >
           <Icon name="settings" size={18} />
@@ -71,11 +72,11 @@ export function PopupApp() {
 
       <div class="primary-actions">
         <button class="btn btn-primary" onClick={() => openWorkspace()}>
-          <Icon name="plus" size={18} /> Open PDF or files
+          <Icon name="plus" size={18} /> {t('popupOpenPdfOrFiles')}
         </button>
         {isPdfTab && (
           <button class="btn" onClick={() => openWorkspace({ importUrl: tabUrl })}>
-            <Icon name="file" size={16} /> Use PDF from this tab
+            <Icon name="file" size={16} /> {t('popupUsePdfFromTab')}
           </button>
         )}
       </div>
@@ -84,8 +85,8 @@ export function PopupApp() {
         <Icon name="search" size={16} />
         <input
           type="text"
-          placeholder="Search tools…"
-          aria-label="Search tools"
+          placeholder={t('popupSearchTools')}
+          aria-label={t('popupSearchTools')}
           value={query}
           onInput={(e) => setQuery((e.target as HTMLInputElement).value)}
         />
@@ -93,7 +94,7 @@ export function PopupApp() {
 
       {recent.length > 0 && !filtered && (
         <div class="cat">
-          <h3>Recent</h3>
+          <h3>{t('popupRecent')}</h3>
           <div class="recent-row">
             {recent
               .map((id) => getTool(id))
@@ -109,13 +110,13 @@ export function PopupApp() {
 
       {filtered ? (
         <div class="cat">
-          <h3>Results</h3>
+          <h3>{t('popupResults')}</h3>
           <ToolGrid tools={filtered} />
         </div>
       ) : (
         CATEGORIES.map((cat) => (
           <div class="cat" key={cat}>
-            <h3>{cat}</h3>
+            <h3>{categoryLabel(cat)}</h3>
             <ToolGrid tools={toolsByCategory(cat)} />
           </div>
         ))
@@ -123,12 +124,12 @@ export function PopupApp() {
 
       <div class="privacy-line">
         <Icon name="shield" size={15} />
-        Processed on this device. Files are not uploaded.
+        {t('popupPrivacyLine')}
       </div>
 
       <div class="popup-foot">
         <a href={GITHUB_URL} target="_blank" rel="noopener noreferrer">
-          Open source
+          {t('commonOpenSource')}
         </a>
         <a
           href="#"
@@ -137,7 +138,7 @@ export function PopupApp() {
             setFeedbackOpen(true);
           }}
         >
-          Feedback
+          {t('commonFeedback')}
         </a>
         <span class="spacer" />
         <a
@@ -147,7 +148,7 @@ export function PopupApp() {
             chrome.runtime?.openOptionsPage?.();
           }}
         >
-          Settings &amp; About
+          {t('popupSettingsAbout')}
         </a>
       </div>
       {feedbackOpen && <FeedbackModal onClose={() => setFeedbackOpen(false)} />}
@@ -166,7 +167,7 @@ function FeedbackModal({ onClose }: { onClose: () => void }) {
   const submit = async () => {
     const text = description.trim();
     if (!text) {
-      setError('Please describe your feedback.');
+      setError(t('feedbackEmptyError'));
       return;
     }
     setSubmitting(true);
@@ -177,19 +178,19 @@ function FeedbackModal({ onClose }: { onClose: () => void }) {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           extension: FEEDBACK_EXTENSION,
-          version: FEEDBACK_VERSION,
+          version: APP_VERSION,
           type,
           description: text,
           honeypot,
           timestamp: new Date().toISOString(),
         }),
       });
-      if (!response.ok) throw new Error('Request failed');
+      if (!response.ok) throw new Error(t('feedbackRequestFailed'));
       setSuccess(true);
       setDescription('');
       setHoneypot('');
     } catch {
-      setError('Could not send feedback. Please try again.');
+      setError(t('feedbackSendError'));
     } finally {
       setSubmitting(false);
     }
@@ -200,36 +201,36 @@ function FeedbackModal({ onClose }: { onClose: () => void }) {
       <div class="feedback-card">
         <div class="feedback-head">
           <div>
-            <div class="popup-title">Send feedback</div>
-            <div class="popup-sub">Help improve UnlimitedPDF</div>
+            <div class="popup-title">{t('feedbackTitle')}</div>
+            <div class="popup-sub">{t('feedbackSubtitle')}</div>
           </div>
-          <button class="btn btn-ghost" onClick={onClose}>Close</button>
+          <button class="btn btn-ghost" onClick={onClose}>{t('commonClose')}</button>
         </div>
         {success ? (
-          <div class="feedback-status success">Thanks — your feedback was sent.</div>
+          <div class="feedback-status success">{t('feedbackSuccess')}</div>
         ) : (
           <>
             <label class="feedback-field">
-              <span>Feedback type</span>
+              <span>{t('feedbackTypeLabel')}</span>
               <select value={type} onChange={(e) => setType((e.target as HTMLSelectElement).value as FeedbackType)}>
-                <option value="bug">Bug report</option>
-                <option value="suggestion">Suggestion</option>
-                <option value="praise">Praise</option>
-                <option value="other">Other</option>
+                <option value="bug">{t('feedbackTypeBug')}</option>
+                <option value="suggestion">{t('feedbackTypeSuggestion')}</option>
+                <option value="praise">{t('feedbackTypePraise')}</option>
+                <option value="other">{t('feedbackTypeOther')}</option>
               </select>
             </label>
             <label class="feedback-field">
-              <span>Description</span>
+              <span>{t('feedbackDescriptionLabel')}</span>
               <textarea
                 class="feedback-textarea"
-                placeholder="Describe your feedback…"
+                placeholder={t('feedbackDescriptionPlaceholder')}
                 maxLength={2000}
                 value={description}
                 onInput={(e) => setDescription((e.target as HTMLTextAreaElement).value)}
               />
             </label>
             <label class="feedback-honeypot" aria-hidden="true">
-              Leave this empty
+              {t('feedbackHoneypot')}
               <input
                 type="text"
                 tabIndex={-1}
@@ -243,12 +244,12 @@ function FeedbackModal({ onClose }: { onClose: () => void }) {
         )}
         <div class="feedback-actions">
           {success ? (
-            <button class="btn btn-primary" onClick={onClose}>Done</button>
+            <button class="btn btn-primary" onClick={onClose}>{t('commonDone')}</button>
           ) : (
             <>
-              <button class="btn btn-ghost" onClick={onClose} disabled={submitting}>Cancel</button>
+              <button class="btn btn-ghost" onClick={onClose} disabled={submitting}>{t('commonCancel')}</button>
               <button class="btn btn-primary" onClick={submit} disabled={submitting}>
-                {submitting ? 'Sending…' : 'Send feedback'}
+                {submitting ? t('feedbackSending') : t('feedbackSend')}
               </button>
             </>
           )}

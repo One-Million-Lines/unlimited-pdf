@@ -10,6 +10,7 @@ import { PDFDocument, type PDFImage } from 'pdf-lib';
 import { savePdf } from './pdf-lib-util';
 import { PAGE_SIZES, orient, type NamedPageSize } from './page-size';
 import { throwIfAborted } from '../core/pipeline/types';
+import { t } from '../shared/i18n';
 
 export interface ImageInput {
   bytes: Uint8Array;
@@ -36,7 +37,7 @@ export const DEFAULT_IMAGES_OPTIONS: ImagesToPdfOptions = {
 
 export async function imagesToPdf(images: ImageInput[], options: Partial<ImagesToPdfOptions> = {}): Promise<Uint8Array> {
   const opts = { ...DEFAULT_IMAGES_OPTIONS, ...options };
-  if (images.length === 0) throw new Error('Add at least one image.');
+  if (images.length === 0) throw new Error(t('errorAddAtLeastOneImage'));
 
   const doc = await PDFDocument.create();
   let done = 0;
@@ -46,7 +47,7 @@ export async function imagesToPdf(images: ImageInput[], options: Partial<ImagesT
     let embedded: PDFImage;
     if (img.type === 'jpeg') embedded = await doc.embedJpg(img.bytes);
     else if (img.type === 'png') embedded = await doc.embedPng(img.bytes);
-    else throw new Error(`Unsupported image type for "${img.name ?? 'image'}".`);
+    else throw new Error(t('errorUnsupportedImageType', `"${img.name ?? 'image'}"`));
 
     const iw = embedded.width;
     const ih = embedded.height;

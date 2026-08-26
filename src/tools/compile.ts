@@ -14,6 +14,7 @@ import { parseHexColor } from '../core/util/color';
 import { normalizeAngle } from '../core/operations/project';
 import type { OverlayObject } from '../core/operations/types';
 import { throwIfAborted } from '../core/pipeline/types';
+import { t } from '../shared/i18n';
 
 export interface CompilePage {
   sourcePageIndex: number;
@@ -54,7 +55,7 @@ export async function compilePlan(
   opts: CompileOptions = {},
 ): Promise<Uint8Array> {
   if (pages.length === 0) {
-    throw new Error('The document would have no pages. Keep at least one page.');
+    throw new Error(t('errorDocumentNoPagesKeepOne'));
   }
   const src = await loadPdf(bytes);
   const out = await PDFDocument.create();

@@ -26,6 +26,7 @@ import { pushRecentTool } from '../../core/persistence/settings';
 import { NetworkGuard } from '../../core/net/guard';
 import { ToolError, type NamedBytes } from '../../core/pipeline/types';
 import type { CompilePage } from '../../tools/compile';
+import { t } from '../../shared/i18n';
 
 export type Mode = 'empty' | 'document' | 'merge' | 'images';
 
@@ -211,7 +212,7 @@ export class WorkspaceStore {
       await this.addImageFiles(images);
       return;
     }
-    this.set({ error: { category: 'validation', message: 'Please choose a PDF or image file (PDF, JPG, PNG, WebP).' } });
+    this.set({ error: { category: 'validation', message: t('errorChoosePdfImage') } });
   }
 
   async loadPdf(bytes: Uint8Array, name: string): Promise<void> {
@@ -259,18 +260,18 @@ export class WorkspaceStore {
         importPrompt: null,
         sizeWarning:
           tier === 'huge'
-            ? 'This is a very large file — success depends on your device and the operation.'
+            ? t('warnHugeFile')
             : tier === 'large'
-              ? 'Large file: heavy operations run in a slower, memory-careful mode.'
+              ? t('warnLargeFile')
               : null,
       });
       this.recomputePages();
     } catch (e) {
       this.set({ busy: false });
       if (e instanceof PasswordRequiredError) {
-        this.set({ error: { category: 'passwordRequired', message: 'This PDF is password-protected and cannot be opened in this version.' } });
+        this.set({ error: { category: 'passwordRequired', message: t('errorPasswordProtectedOpen') } });
       } else {
-        this.set({ error: { category: 'damaged', message: 'This PDF could not be opened. It may be damaged or unsupported.', detail: (e as Error).message } });
+        this.set({ error: { category: 'damaged', message: t('errorPdfCouldNotOpen'), detail: (e as Error).message } });
       }
     }
   }
@@ -288,7 +289,7 @@ export class WorkspaceStore {
       }
     }
     if (added.length === 0 && this.state.mergeFiles.length === 0) {
-      this.set({ mode: 'merge', activeTool: 'merge', error: { category: 'validation', message: 'Add valid, unencrypted PDF files to merge.' } });
+      this.set({ mode: 'merge', activeTool: 'merge', error: { category: 'validation', message: t('errorAddValidMergePdfs') } });
       return;
     }
     this.set({ mode: 'merge', activeTool: 'merge', mergeFiles: [...this.state.mergeFiles, ...added], result: null, error: null });
@@ -332,9 +333,9 @@ export class WorkspaceStore {
       const timeout = setTimeout(() => controller.abort(), 30000);
       const resp = await this.net.fetch(prompt.url, { signal: controller.signal });
       clearTimeout(timeout);
-      if (!resp.ok) throw new Error(`Server responded ${resp.status}`);
+      if (!resp.ok) throw new Error(t('errorServerResponded', String(resp.status)));
       const buf = new Uint8Array(await resp.arrayBuffer());
-      if (!isPdfBytes(buf)) throw new Error('The response was not a PDF.');
+      if (!isPdfBytes(buf)) throw new Error(t('errorResponseNotPdf'));
       const name = decodeURIComponent(prompt.url.split('/').pop() || 'imported.pdf').split('?')[0];
       this.set({ importPrompt: null });
       await this.loadPdf(buf, name.endsWith('.pdf') ? name : `${name}.pdf`);
@@ -343,7 +344,7 @@ export class WorkspaceStore {
         busy: false,
         error: {
           category: 'cannotImportTab',
-          message: 'This PDF could not be imported from the tab. Download it, then open the file here.',
+          message: t('errorCannotImportTab'),
           detail: (e as Error).message,
         },
       });
@@ -399,7 +400,7 @@ export class WorkspaceStore {
     const ids = this.state.selection;
     if (ids.length === 0) return;
     if (ids.length >= this.state.effectivePages.length) {
-      this.set({ error: { category: 'validation', message: 'You cannot delete every page. Keep at least one.' } });
+      this.set({ error: { category: 'validation', message: t('errorCannotDeleteEveryPage') } });
       return;
     }
     this.apply({ id: makeId('op'), type: 'delete', pageInstanceIds: ids });
@@ -455,7 +456,7 @@ export class WorkspaceStore {
 
   /** Compile the current organize state to bytes (or return original if clean). */
   private async currentBytes(): Promise<Uint8Array> {
-    if (!this.bytes) throw new ToolError('validation', 'No document is open.');
+    if (!this.bytes) throw new ToolError('validation', t('errorNoDocumentOpen'));
     const applied = this.graph.applied();
     if (applied.length === 0) return this.bytes;
     const pages: CompilePage[] = this.state.effectivePages.map((p) => ({
@@ -487,7 +488,7 @@ export class WorkspaceStore {
     } catch (e) {
       this.set({ busy: false, job: null });
       if (e instanceof ToolError && e.category === 'cancelled') {
-        this.set({ toast: 'Cancelled.' });
+        this.set({ toast: t('toastCancelled') });
       } else if (e instanceof ToolError) {
         this.set({ error: { category: e.category, message: e.message, detail: e.detail } });
       } else {
@@ -518,7 +519,7 @@ export class WorkspaceStore {
     const started = performance.now();
     if (!this.bytes) return;
     const input = this.bytes.byteLength;
-    const out = await this.runJob('Applying page changes', async (report) => {
+    const out = await this.runJob(t('jobApplyingPageChanges'), async (report) => {
       const pages: CompilePage[] = this.state.effectivePages.map((p) => ({
         sourcePageIndex: p.sourcePageIndex,
         addedRotation: p.addedRotation,
@@ -529,7 +530,7 @@ export class WorkspaceStore {
       this.currentCancel = handle.cancel;
       return handle.promise;
     });
-    if (out) this.finishResult('Organized PDF', [{ name: outputName(this.state.docName, 'organized'), bytes: out }], input, started);
+    if (out) this.finishResult(t('resultOrganizedPdf'), [{ name: outputName(this.state.docName, 'organized'), bytes: out }], input, started);
   }
 
   async runMerge(): Promise<void> {
@@ -537,14 +538,14 @@ export class WorkspaceStore {
     const files = this.state.mergeFiles;
     if (files.length < 1) return;
     const input = files.reduce((n, f) => n + f.bytes.byteLength, 0);
-    const out = await this.runJob('Merging PDFs', async (report) => {
+    const out = await this.runJob(t('jobMergingPdfs'), async (report) => {
       const handle = this.worker.merge(files.map((f) => ({ bytes: f.bytes, name: f.name })), report);
       this.currentCancel = handle.cancel;
       return handle.promise;
     });
     if (out) {
-      this.finishResult('Merged PDF', [{ name: outputName(files[0].name, 'merged') , bytes: out }], input, started, [
-        'Some advanced signatures, form scripts, embedded files or layers may not survive page copying.',
+      this.finishResult(t('resultMergedPdf'), [{ name: outputName(files[0].name, 'merged') , bytes: out }], input, started, [
+        t('mergeFeatureLoss'),
       ]);
     }
   }
@@ -554,7 +555,7 @@ export class WorkspaceStore {
     const files = this.state.imageFiles;
     if (files.length < 1) return;
     const input = files.reduce((n, f) => n + f.bytes.byteLength, 0);
-    const out = await this.runJob('Building PDF from images', async (report) => {
+    const out = await this.runJob(t('jobBuildingPdfImages'), async (report) => {
       const handle = this.worker.imagesToPdf(
         files.map((f) => ({ bytes: f.bytes, type: f.type, name: f.name })),
         options as never,
@@ -563,46 +564,46 @@ export class WorkspaceStore {
       this.currentCancel = handle.cancel;
       return handle.promise;
     });
-    if (out) this.finishResult('Images → PDF', [{ name: 'images.pdf', bytes: out }], input, started);
+    if (out) this.finishResult(t('resultImagesPdf'), [{ name: 'images.pdf', bytes: out }], input, started);
   }
 
   async runSplit(spec: import('../../tools/split').SplitSpec): Promise<void> {
     const started = performance.now();
-    const out = await this.runJob('Splitting PDF', async (report, signal) => {
+    const out = await this.runJob(t('jobSplittingPdf'), async (report, signal) => {
       const bytes = await this.currentBytes();
       void signal;
       const handle = this.worker.split(bytes, spec, this.state.docName, report);
       this.currentCancel = handle.cancel;
       return handle.promise;
     });
-    if (out) this.finishResult(`Split into ${out.length} file${out.length === 1 ? '' : 's'}`, out, this.state.originalSize, started);
+    if (out) this.finishResult(out.length === 1 ? t('resultSplitFileOne') : t('resultSplitFiles', String(out.length)), out, this.state.originalSize, started);
   }
 
   async runWatermark(options: import('../../tools/watermark').WatermarkOptions): Promise<void> {
     const started = performance.now();
-    const out = await this.runJob('Adding watermark', async (report) => {
+    const out = await this.runJob(t('jobAddingWatermark'), async (report) => {
       const bytes = await this.currentBytes();
       const handle = this.worker.watermark(bytes, options, report);
       this.currentCancel = handle.cancel;
       return handle.promise;
     });
-    if (out) this.finishResult('Watermarked PDF', [{ name: outputName(this.state.docName, 'watermark'), bytes: out }], this.state.originalSize, started);
+    if (out) this.finishResult(t('resultWatermarkedPdf'), [{ name: outputName(this.state.docName, 'watermark'), bytes: out }], this.state.originalSize, started);
   }
 
   async runPageNumbers(options: import('../../tools/page-numbers').PageNumberOptions): Promise<void> {
     const started = performance.now();
-    const out = await this.runJob('Adding page numbers', async (report) => {
+    const out = await this.runJob(t('jobAddingPageNumbers'), async (report) => {
       const bytes = await this.currentBytes();
       const handle = this.worker.pageNumbers(bytes, options, report);
       this.currentCancel = handle.cancel;
       return handle.promise;
     });
-    if (out) this.finishResult('Numbered PDF', [{ name: outputName(this.state.docName, 'numbered'), bytes: out }], this.state.originalSize, started);
+    if (out) this.finishResult(t('resultNumberedPdf'), [{ name: outputName(this.state.docName, 'numbered'), bytes: out }], this.state.originalSize, started);
   }
 
   async runOptimize(removeMetadata: boolean): Promise<void> {
     const started = performance.now();
-    const out = await this.runJob('Optimizing PDF', async (report) => {
+    const out = await this.runJob(t('jobOptimizingPdf'), async (report) => {
       const bytes = await this.currentBytes();
       const handle = this.worker.optimize(bytes, { removeMetadata }, report);
       this.currentCancel = handle.cancel;
@@ -610,19 +611,19 @@ export class WorkspaceStore {
     });
     if (out) {
       const notes: string[] = [];
-      if (out.byteLength >= this.state.originalSize) notes.push('This file was already well optimized — the output is not smaller, so keep the original.');
-      if (removeMetadata) notes.push('Document metadata (title, author, dates, etc.) was removed.');
-      this.finishResult('Optimized PDF', [{ name: outputName(this.state.docName, 'optimized'), bytes: out }], this.state.originalSize, started, notes);
+      if (out.byteLength >= this.state.originalSize) notes.push(t('noteAlreadyOptimized'));
+      if (removeMetadata) notes.push(t('noteMetadataRemoved'));
+      this.finishResult(t('resultOptimizedPdf'), [{ name: outputName(this.state.docName, 'optimized'), bytes: out }], this.state.originalSize, started, notes);
     }
   }
 
   async runExtractText(): Promise<void> {
     const started = performance.now();
-    const out = await this.runJob('Extracting text', async (report, signal) => {
+    const out = await this.runJob(t('jobExtractingText'), async (report, signal) => {
       const doc = this.doc!;
       const parts: string[] = [];
       for (let i = 1; i <= doc.numPages; i++) {
-        if (signal.aborted) throw new ToolError('cancelled', 'Cancelled.');
+        if (signal.aborted) throw new ToolError('cancelled', t('toastCancelled'));
         const page = await doc.getPage(i);
         const text = await extractPageText(page);
         parts.push(text);
@@ -634,18 +635,18 @@ export class WorkspaceStore {
       const bytes = new TextEncoder().encode(out);
       const hasText = out.trim().length > 0;
       this.finishResult(
-        'Extracted text',
+        t('resultExtractedText'),
         [{ name: outputName(this.state.docName, 'text', 'txt'), bytes, mime: 'text/plain' }],
         this.state.originalSize,
         started,
-        hasText ? [] : ['No selectable text was found. This looks like a scanned document — OCR (coming later) would be needed.'],
+        hasText ? [] : [t('noteNoSelectableText')],
       );
     }
   }
 
   async runPdfToImages(options: { dpi: number; format: 'png' | 'jpeg' | 'webp'; quality: number; pages: string }): Promise<void> {
     const started = performance.now();
-    const out = await this.runJob('Rendering pages to images', async (report, signal) => {
+    const out = await this.runJob(t('jobRenderingPagesImages'), async (report, signal) => {
       const doc = this.doc!;
       let pageNumbers: number[];
       try {
@@ -657,7 +658,7 @@ export class WorkspaceStore {
       const width = String(pageNumbers.length).length;
       let done = 0;
       for (const n of pageNumbers) {
-        if (signal.aborted) throw new ToolError('cancelled', 'Cancelled.');
+        if (signal.aborted) throw new ToolError('cancelled', t('toastCancelled'));
         const page = await doc.getPage(n);
         const view = page.getViewport({ scale: 1 });
         let dpi = options.dpi;
@@ -672,16 +673,16 @@ export class WorkspaceStore {
       }
       return files;
     });
-    if (out) this.finishResult(`${out.length} image${out.length === 1 ? '' : 's'}`, out, this.state.originalSize, started);
+    if (out) this.finishResult(out.length === 1 ? t('resultImageFileOne') : t('resultImageFiles', String(out.length)), out, this.state.originalSize, started);
   }
 
   async runCompress(options: { dpi: number; quality: number; grayscale: boolean }): Promise<void> {
     const started = performance.now();
-    const out = await this.runJob('Compressing (rasterizing pages)', async (report, signal) => {
+    const out = await this.runJob(t('jobCompressingRaster'), async (report, signal) => {
       const doc = this.doc!;
       const images: { bytes: Uint8Array; type: 'jpeg' }[] = [];
       for (let i = 1; i <= doc.numPages; i++) {
-        if (signal.aborted) throw new ToolError('cancelled', 'Cancelled.');
+        if (signal.aborted) throw new ToolError('cancelled', t('toastCancelled'));
         const page = await doc.getPage(i);
         const view = page.getViewport({ scale: 1 });
         let dpi = options.dpi;
@@ -697,10 +698,10 @@ export class WorkspaceStore {
     });
     if (out) {
       const notes = [
-        'Raster compression replaced pages with images: selectable text, links, forms, annotations and accessibility are lost. The original is untouched.',
+        t('noteRasterCompression'),
       ];
-      if (out.byteLength >= this.state.originalSize) notes.push('The result is not smaller than the original at these settings — keep the original and try a lower DPI/quality.');
-      this.finishResult('Compressed PDF', [{ name: outputName(this.state.docName, 'compressed'), bytes: out }], this.state.originalSize, started, notes);
+      if (out.byteLength >= this.state.originalSize) notes.push(t('noteRasterNotSmaller'));
+      this.finishResult(t('resultCompressedPdf'), [{ name: outputName(this.state.docName, 'compressed'), bytes: out }], this.state.originalSize, started, notes);
     }
   }
 
@@ -708,21 +709,21 @@ export class WorkspaceStore {
     const started = performance.now();
     if (!this.bytes) return;
     const inputBytes = this.bytes.byteLength;
-    const out = await this.runJob('Protecting PDF with AES-256…', async (_report, signal) => {
+    const out = await this.runJob(t('jobProtectingPdf'), async (_report, signal) => {
       const bytes = await this.currentBytes();
       const p = this.qpdfWorker.protect(bytes, password);
       // Support cancellation via a race.
       return await Promise.race([
         p,
         new Promise<Uint8Array>((_, reject) => {
-          signal.addEventListener('abort', () => reject(new ToolError('cancelled', 'Cancelled.')), { once: true });
+          signal.addEventListener('abort', () => reject(new ToolError('cancelled', t('toastCancelled'))), { once: true });
         }),
       ]);
     });
     if (out) {
-      this.finishResult('Protected PDF', [{ name: outputName(this.state.docName, 'protected'), bytes: out }], inputBytes, started, [
-        'AES-256 password protection applied. Anyone opening the file will need the password you set.',
-        'Keep the password safe — there is no recovery mechanism for forgotten passwords.',
+      this.finishResult(t('resultProtectedPdf'), [{ name: outputName(this.state.docName, 'protected'), bytes: out }], inputBytes, started, [
+        t('notePasswordProtected'),
+        t('notePasswordNoRecovery'),
       ]);
     }
   }
@@ -731,19 +732,19 @@ export class WorkspaceStore {
     const started = performance.now();
     if (!this.bytes) return;
     const inputBytes = this.bytes.byteLength;
-    const out = await this.runJob('Removing password protection…', async (_report, signal) => {
+    const out = await this.runJob(t('jobRemovingPassword'), async (_report, signal) => {
       const bytes = await this.currentBytes();
       const p = this.qpdfWorker.unlock(bytes, password);
       return await Promise.race([
         p,
         new Promise<Uint8Array>((_, reject) => {
-          signal.addEventListener('abort', () => reject(new ToolError('cancelled', 'Cancelled.')), { once: true });
+          signal.addEventListener('abort', () => reject(new ToolError('cancelled', t('toastCancelled'))), { once: true });
         }),
       ]);
     });
     if (out) {
-      this.finishResult('Unlocked PDF', [{ name: outputName(this.state.docName, 'unlocked'), bytes: out }], inputBytes, started, [
-        'Password protection removed. The output is an unprotected PDF — store it carefully.',
+      this.finishResult(t('resultUnlockedPdf'), [{ name: outputName(this.state.docName, 'unlocked'), bytes: out }], inputBytes, started, [
+        t('notePasswordRemoved'),
       ]);
     }
   }
@@ -813,7 +814,7 @@ async function transcodeToPng(bytes: Uint8Array): Promise<Uint8Array> {
   const bitmap = await createImageBitmap(blob);
   const canvas = new OffscreenCanvas(bitmap.width, bitmap.height);
   const ctx = canvas.getContext('2d');
-  if (!ctx) throw new Error('Cannot decode image.');
+  if (!ctx) throw new Error(t('errorCannotDecodeImage'));
   ctx.drawImage(bitmap, 0, 0);
   bitmap.close();
   const png = await canvas.convertToBlob({ type: 'image/png' });

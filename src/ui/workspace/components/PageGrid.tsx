@@ -2,6 +2,7 @@ import { Icon } from '../../shared/icons';
 import { getStore } from '../store';
 import { Thumb } from './Thumb';
 import type { EffectivePage } from '../../../core/documents/model';
+import { t } from '../../../shared/i18n';
 
 /** Organize/viewer page grid: select, rotate, reorder, delete, duplicate. */
 export function PageGrid({ pages, selection }: { pages: EffectivePage[]; selection: string[] }) {
@@ -18,7 +19,7 @@ export function PageGrid({ pages, selection }: { pages: EffectivePage[]; selecti
   };
 
   return (
-    <div class="pagegrid" role="list" aria-label="Document pages">
+    <div class="pagegrid" role="list" aria-label={t('pageGridAria')}>
       {pages.map((p, i) => (
         <div
           key={p.instanceId}
@@ -38,13 +39,13 @@ export function PageGrid({ pages, selection }: { pages: EffectivePage[]; selecti
             {selected.has(p.instanceId) ? <Icon name="check" size={13} /> : null}
           </div>
           <div class="reorder">
-            <button class="btn btn-sm" title="Move left" aria-label="Move left" onClick={(e) => { e.stopPropagation(); move(i, -1); }}>‹</button>
-            <button class="btn btn-sm" title="Move right" aria-label="Move right" onClick={(e) => { e.stopPropagation(); move(i, 1); }}>›</button>
+            <button class="btn btn-sm" title={t('commonMoveLeft')} aria-label={t('commonMoveLeft')} onClick={(e) => { e.stopPropagation(); move(i, -1); }}>‹</button>
+            <button class="btn btn-sm" title={t('commonMoveRight')} aria-label={t('commonMoveRight')} onClick={(e) => { e.stopPropagation(); move(i, 1); }}>›</button>
           </div>
           <div class="thumb-wrap">
             <Thumb pageIndex={p.sourcePageIndex} addedRotation={p.addedRotation} />
           </div>
-          <div class="pageno">Page {i + 1}</div>
+          <div class="pageno">{t('pageGridPage', String(i + 1))}</div>
         </div>
       ))}
     </div>

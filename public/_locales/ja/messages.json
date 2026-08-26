@@ -1,0 +1,998 @@
+{
+  "extName": {
+    "message": "UnlimitedPDF — プライベートPDFツールボックス"
+  },
+  "extShortName": {
+    "message": "UnlimitedPDF"
+  },
+  "extDesc": {
+    "message": "Chrome内でPDFの結合、分割、整理、変換、圧縮、注釈をローカル処理。無料・オープンソース・アップロードなし。"
+  },
+  "actionTitle": {
+    "message": "UnlimitedPDFを開く"
+  },
+  "contextMenuOpenLink": {
+    "message": "リンクをUnlimitedPDFで開く"
+  },
+  "productSubtitle": {
+    "message": "プライベートPDFツールボックス"
+  },
+  "commonSettings": {
+    "message": "設定"
+  },
+  "commonClose": {
+    "message": "閉じる"
+  },
+  "commonCancel": {
+    "message": "キャンセル"
+  },
+  "commonDone": {
+    "message": "完了"
+  },
+  "commonOk": {
+    "message": "了解"
+  },
+  "commonSave": {
+    "message": "保存"
+  },
+  "commonRemove": {
+    "message": "削除"
+  },
+  "commonMoveUp": {
+    "message": "上へ移動"
+  },
+  "commonMoveDown": {
+    "message": "下へ移動"
+  },
+  "commonMoveEarlier": {
+    "message": "前へ移動"
+  },
+  "commonMoveLater": {
+    "message": "後へ移動"
+  },
+  "commonMoveLeft": {
+    "message": "左へ移動"
+  },
+  "commonMoveRight": {
+    "message": "右へ移動"
+  },
+  "commonGitHub": {
+    "message": "GitHub"
+  },
+  "commonOpenSource": {
+    "message": "オープンソース"
+  },
+  "commonFeedback": {
+    "message": "フィードバック"
+  },
+  "commonWeak": {
+    "message": "弱い"
+  },
+  "commonFair": {
+    "message": "普通"
+  },
+  "commonStrong": {
+    "message": "強い"
+  },
+  "commonYes": {
+    "message": "はい"
+  },
+  "commonNo": {
+    "message": "いいえ"
+  },
+  "categoryOrganize": {
+    "message": "整理"
+  },
+  "categoryConvert": {
+    "message": "変換"
+  },
+  "categoryEdit": {
+    "message": "編集"
+  },
+  "categoryOptimize": {
+    "message": "最適化"
+  },
+  "categorySecure": {
+    "message": "保護"
+  },
+  "toolOrganizeName": {
+    "message": "ページを整理"
+  },
+  "toolOrganizeShort": {
+    "message": "ページの並べ替え、回転、削除、複製、逆順化を行います。"
+  },
+  "toolMergeName": {
+    "message": "PDFを結合"
+  },
+  "toolMergeShort": {
+    "message": "複数のPDFを任意の順序で1つにまとめます。"
+  },
+  "toolSplitName": {
+    "message": "分割・抽出"
+  },
+  "toolSplitShort": {
+    "message": "PDFを分割、またはページ範囲を抽出します。"
+  },
+  "toolImagesToPdfName": {
+    "message": "画像をPDFに変換"
+  },
+  "toolImagesToPdfShort": {
+    "message": "JPG、PNG、WebP画像をPDFにします。"
+  },
+  "toolPdfToImagesName": {
+    "message": "PDFを画像に変換"
+  },
+  "toolPdfToImagesShort": {
+    "message": "ページをJPG、PNG、WebPとして書き出します。"
+  },
+  "toolExtractTextName": {
+    "message": "テキスト抽出"
+  },
+  "toolExtractTextShort": {
+    "message": "選択可能なテキストを.txtファイルとして取得します。"
+  },
+  "toolWatermarkName": {
+    "message": "透かし"
+  },
+  "toolWatermarkShort": {
+    "message": "透明度を調整してページにテキストを入れます。"
+  },
+  "toolPageNumbersName": {
+    "message": "ページ番号"
+  },
+  "toolPageNumbersShort": {
+    "message": "形式と位置を指定してページ番号を追加します。"
+  },
+  "toolOptimizeName": {
+    "message": "最適化（ロスレス）"
+  },
+  "toolOptimizeShort": {
+    "message": "ファイルを再パックし、必要に応じてメタデータを削除します。"
+  },
+  "toolCompressName": {
+    "message": "圧縮（ラスタ）"
+  },
+  "toolCompressShort": {
+    "message": "ページをラスタ化して大きく縮小します。"
+  },
+  "toolCompressWarning": {
+    "message": "ラスタ圧縮ではページが画像になります。選択可能なテキスト、リンク、フォーム、注釈、アクセシビリティタグは失われます。元のファイルは常に保持されます。"
+  },
+  "toolProtectName": {
+    "message": "PDFを保護"
+  },
+  "toolProtectShort": {
+    "message": "AES-256パスワードを追加します。開くにはこのパスワードが必要です。"
+  },
+  "toolUnlockName": {
+    "message": "PDFのロック解除"
+  },
+  "toolUnlockShort": {
+    "message": "パスワードが分かる場合に保護を解除します。"
+  },
+  "popupOpenPdfOrFiles": {
+    "message": "PDFまたはファイルを開く"
+  },
+  "popupUsePdfFromTab": {
+    "message": "このタブのPDFを使用"
+  },
+  "popupSearchTools": {
+    "message": "ツールを検索…"
+  },
+  "popupRecent": {
+    "message": "最近"
+  },
+  "popupResults": {
+    "message": "結果"
+  },
+  "popupPrivacyLine": {
+    "message": "このデバイスで処理されます。ファイルはアップロードされません。"
+  },
+  "popupSettingsAbout": {
+    "message": "設定と情報"
+  },
+  "feedbackTitle": {
+    "message": "フィードバックを送信"
+  },
+  "feedbackSubtitle": {
+    "message": "UnlimitedPDFの改善にご協力ください"
+  },
+  "feedbackEmptyError": {
+    "message": "フィードバック内容を入力してください。"
+  },
+  "feedbackRequestFailed": {
+    "message": "リクエストに失敗しました"
+  },
+  "feedbackSendError": {
+    "message": "フィードバックを送信できませんでした。もう一度お試しください。"
+  },
+  "feedbackSuccess": {
+    "message": "ありがとうございます。フィードバックを送信しました。"
+  },
+  "feedbackTypeLabel": {
+    "message": "種類"
+  },
+  "feedbackTypeBug": {
+    "message": "バグ報告"
+  },
+  "feedbackTypeSuggestion": {
+    "message": "提案"
+  },
+  "feedbackTypePraise": {
+    "message": "称賛"
+  },
+  "feedbackTypeOther": {
+    "message": "その他"
+  },
+  "feedbackDescriptionLabel": {
+    "message": "説明"
+  },
+  "feedbackDescriptionPlaceholder": {
+    "message": "フィードバックを入力…"
+  },
+  "feedbackHoneypot": {
+    "message": "ここは空のままにしてください"
+  },
+  "feedbackSending": {
+    "message": "送信中…"
+  },
+  "feedbackSend": {
+    "message": "フィードバックを送信"
+  },
+  "optionsTitle": {
+    "message": "UnlimitedPDF設定"
+  },
+  "optionsVersionInfo": {
+    "message": "バージョン $1 · Manifest V3 · ローカルのみ"
+  },
+  "optionsPreferences": {
+    "message": "環境設定"
+  },
+  "optionsRememberRecentTools": {
+    "message": "最近使ったツールを記憶"
+  },
+  "optionsRememberRecentToolsDesc": {
+    "message": "ポップアップ表示用に、使ったツール名の短いリストだけを保存します（ファイル名や内容は保存しません）。"
+  },
+  "optionsDefaultExportResolution": {
+    "message": "既定の書き出し解像度"
+  },
+  "optionsDefaultExportResolutionDesc": {
+    "message": "PDF→画像エクスポートの初期DPIです。"
+  },
+  "optionsCrashRecovery": {
+    "message": "クラッシュ復旧"
+  },
+  "optionsCrashRecoveryDesc": {
+    "message": "既定ではオフです。有効にすると、中断したセッションをローカルストレージから復旧できる場合があります。これがオンでない限り、UnlimitedPDFはセッション後に文書を保持しません。"
+  },
+  "optionsOptionalFeature": {
+    "message": "任意機能"
+  },
+  "optionsContextMenuLabel": {
+    "message": "「リンクをUnlimitedPDFで開く」メニュー"
+  },
+  "optionsContextMenuDesc": {
+    "message": "PDFリンクの右クリック項目を追加します。有効化時にのみ任意権限contextMenusを要求します。"
+  },
+  "optionsPrivacy": {
+    "message": "プライバシー"
+  },
+  "optionsPromiseLocal": {
+    "message": "ファイルは一切アップロードされず、すべてデバイス上で処理されます。"
+  },
+  "optionsPromiseNoTracking": {
+    "message": "アカウント、分析、テレメトリ、追跡はありません。"
+  },
+  "optionsPromiseNoRecentDocs": {
+    "message": "最近使った文書リストはありません。ツール名のみ任意で記憶します。"
+  },
+  "optionsPromiseFutureDownloads": {
+    "message": "将来のモデル/言語パックのダウンロードに文書は含まれません。"
+  },
+  "optionsClearAllLocalData": {
+    "message": "すべてのローカルデータを消去"
+  },
+  "optionsSettingsCleared": {
+    "message": "ローカル設定をすべて消去しました。"
+  },
+  "optionsReadPrivacy": {
+    "message": "プライバシーポリシー全文を読む。"
+  },
+  "optionsPrivacyPolicy": {
+    "message": "プライバシーポリシー"
+  },
+  "optionsAbout": {
+    "message": "情報"
+  },
+  "optionsAboutText": {
+    "message": "UnlimitedPDFは無料のオープンソースで、One Million Linesプロジェクトの一部です。「Unlimited」は製品側の利用上限がないことを意味します。実際の制限はデバイスのメモリとファイルサイズによります。"
+  },
+  "optionsSourceCode": {
+    "message": "ソースコード"
+  },
+  "optionsReportIssue": {
+    "message": "問題を報告"
+  },
+  "workspaceDocumentMeta": {
+    "message": "$1ページ · $2"
+  },
+  "workspaceDocumentMetaOne": {
+    "message": "1ページ · $1"
+  },
+  "workspaceUndo": {
+    "message": "元に戻す"
+  },
+  "workspaceRedo": {
+    "message": "やり直す"
+  },
+  "workspaceDocumentProperties": {
+    "message": "文書プロパティ"
+  },
+  "workspaceClearWorkspace": {
+    "message": "ワークスペースをクリア"
+  },
+  "workspaceViewSourceGithub": {
+    "message": "GitHubでソースを表示"
+  },
+  "workspaceStatusPages": {
+    "message": "$1ページ"
+  },
+  "workspaceStatusPageOne": {
+    "message": "1ページ"
+  },
+  "workspaceUnsavedChanges": {
+    "message": "未保存の変更"
+  },
+  "workspacePrivacyStatus": {
+    "message": "ローカルのみ・ファイルはアップロードされません"
+  },
+  "workspaceToolsAria": {
+    "message": "ツール"
+  },
+  "startHeading": {
+    "message": "PDFを開いて開始"
+  },
+  "startInstruction": {
+    "message": "ここにファイルをドラッグ＆ドロップするか、選択してください。結合には複数のPDF、画像をPDFにするには画像を選びます。"
+  },
+  "startPrivacy": {
+    "message": "すべてデバイス上で実行されます。ファイルはアップロードされません。"
+  },
+  "builderAddPdfs": {
+    "message": "PDFを追加"
+  },
+  "builderMergeEmpty": {
+    "message": "2つ以上のPDFを追加してください。この順序で上から下へ結合されます。"
+  },
+  "builderFilePages": {
+    "message": "$1ページ · $2"
+  },
+  "builderFilePageOne": {
+    "message": "1ページ · $1"
+  },
+  "builderAddImages": {
+    "message": "画像を追加"
+  },
+  "builderImagesEmpty": {
+    "message": "JPG、PNG、WebP画像を追加してください。各画像がこの順序で1ページになります。"
+  },
+  "pageGridAria": {
+    "message": "文書ページ"
+  },
+  "pageGridPage": {
+    "message": "ページ $1"
+  },
+  "inspectorAria": {
+    "message": "ツールオプション"
+  },
+  "organizeTargetSelected": {
+    "message": "選択中の$1ページ"
+  },
+  "organizeTargetSelectedOne": {
+    "message": "選択中の1ページ"
+  },
+  "organizeTargetAll": {
+    "message": "すべてのページ"
+  },
+  "organizeActingOn": {
+    "message": "$1に適用します。ページをクリックして選択します。変更はライブでプレビューされ、元に戻せます。"
+  },
+  "organizeSelectAll": {
+    "message": "すべて選択"
+  },
+  "organizeClear": {
+    "message": "クリア"
+  },
+  "organizeLeft": {
+    "message": "左"
+  },
+  "organizeRight": {
+    "message": "右"
+  },
+  "organizeDuplicate": {
+    "message": "複製"
+  },
+  "organizeDelete": {
+    "message": "削除"
+  },
+  "organizeReverseOrder": {
+    "message": "順序を反転"
+  },
+  "organizeApplySave": {
+    "message": "変更を適用して保存"
+  },
+  "organizeMakeChange": {
+    "message": "保存を有効にするには変更してください。"
+  },
+  "mergePanelSummary": {
+    "message": "$1個のファイル、合計$2ページ。左側のリストで並べ替えます。"
+  },
+  "mergeFeatureLoss": {
+    "message": "高度な署名、フォームスクリプト、埋め込みファイル、レイヤーの一部はページコピー時に保持されない場合があります。"
+  },
+  "mergeButton": {
+    "message": "$1個のPDFを結合"
+  },
+  "mergeAddAtLeastTwo": {
+    "message": "PDFを少なくとも2つ追加してください。"
+  },
+  "fieldPageSize": {
+    "message": "ページサイズ"
+  },
+  "fieldOrientation": {
+    "message": "向き"
+  },
+  "fieldFit": {
+    "message": "合わせ方"
+  },
+  "fieldMarginPt": {
+    "message": "余白: $1 pt"
+  },
+  "optionMatchImageSize": {
+    "message": "画像サイズに合わせる"
+  },
+  "optionAutoPerImage": {
+    "message": "自動（画像ごと）"
+  },
+  "optionPortrait": {
+    "message": "縦向き"
+  },
+  "optionLandscape": {
+    "message": "横向き"
+  },
+  "optionFitInsidePage": {
+    "message": "ページ内に収める"
+  },
+  "optionFillPageMayCrop": {
+    "message": "ページ全体に表示（切り抜きあり）"
+  },
+  "imagesCreatePdf": {
+    "message": "$1枚の画像からPDFを作成"
+  },
+  "splitHowTo": {
+    "message": "分割方法"
+  },
+  "splitExtractRange": {
+    "message": "ページ範囲を抽出 → 1つのPDF"
+  },
+  "splitEveryPage": {
+    "message": "各ページを分割 → 1ページ1PDF"
+  },
+  "splitFixedGroups": {
+    "message": "固定サイズのグループに分割"
+  },
+  "splitAfterPages": {
+    "message": "指定ページの後で分割"
+  },
+  "splitPagesToExtract": {
+    "message": "抽出するページ"
+  },
+  "hintPageRanges": {
+    "message": "例: 1-3、5、8-end"
+  },
+  "splitPagesPerFile": {
+    "message": "ファイルごとのページ数"
+  },
+  "splitCutAfterPages": {
+    "message": "このページの後で切る"
+  },
+  "hintCutAfterPages": {
+    "message": "例: 2、5、9"
+  },
+  "splitPdf": {
+    "message": "PDFを分割"
+  },
+  "fieldText": {
+    "message": "テキスト"
+  },
+  "fieldFontSize": {
+    "message": "フォントサイズ"
+  },
+  "fieldColor": {
+    "message": "色"
+  },
+  "fieldOpacity": {
+    "message": "不透明度: $1%"
+  },
+  "fieldRotation": {
+    "message": "回転: $1°"
+  },
+  "fieldFont": {
+    "message": "フォント"
+  },
+  "fieldPages": {
+    "message": "ページ"
+  },
+  "hintBlankAll": {
+    "message": "空欄 = すべて。例: 1-3、5"
+  },
+  "placeholderAllPages": {
+    "message": "すべてのページ"
+  },
+  "watermarkTile": {
+    "message": "ページ全体にタイル表示"
+  },
+  "watermarkAdd": {
+    "message": "透かしを追加"
+  },
+  "pageNumbersFormat": {
+    "message": "形式"
+  },
+  "pageNumbersFormatHint": {
+    "message": "{n} と {total} を使用"
+  },
+  "pageNumbersStartAt": {
+    "message": "開始番号"
+  },
+  "pageNumbersPosition": {
+    "message": "位置"
+  },
+  "positionTopLeft": {
+    "message": "左上"
+  },
+  "positionTopCenter": {
+    "message": "上中央"
+  },
+  "positionTopRight": {
+    "message": "右上"
+  },
+  "positionBottomLeft": {
+    "message": "左下"
+  },
+  "positionBottomCenter": {
+    "message": "下中央"
+  },
+  "positionBottomRight": {
+    "message": "右下"
+  },
+  "pageNumbersAdd": {
+    "message": "ページ番号を追加"
+  },
+  "pdfToImagesFormatAria": {
+    "message": "画像形式"
+  },
+  "fieldResolution": {
+    "message": "解像度"
+  },
+  "fieldQuality": {
+    "message": "品質: $1%"
+  },
+  "fieldJpegQuality": {
+    "message": "JPEG品質: $1%"
+  },
+  "pdfToImagesExport": {
+    "message": "画像を書き出す"
+  },
+  "extractTextDesc": {
+    "message": "各ページの選択可能なテキストを読み順で抽出し、.txtファイルとして保存します。テキスト層のないスキャンページにはOCR（今後対応）が必要です。"
+  },
+  "extractTextButton": {
+    "message": "テキストを抽出"
+  },
+  "optimizeDesc": {
+    "message": "オブジェクトストリームでファイルを再パックします。削減量は小さい、またはゼロの場合があります。元のファイルは常に保持されます。"
+  },
+  "optimizeRemoveMetadata": {
+    "message": "メタデータ（タイトル、作成者、日付）も削除"
+  },
+  "optimizeButton": {
+    "message": "最適化"
+  },
+  "compressButton": {
+    "message": "圧縮"
+  },
+  "protectDesc": {
+    "message": "PDFをAES-256で暗号化します。ファイルを開くにはこのパスワードが必要です。別の所有者パスワードは自動生成されます。元のファイルは常に保持されます。"
+  },
+  "fieldPassword": {
+    "message": "パスワード"
+  },
+  "fieldConfirmPassword": {
+    "message": "パスワード確認"
+  },
+  "protectHidePassword": {
+    "message": "パスワードを非表示"
+  },
+  "protectShowPassword": {
+    "message": "パスワードを表示"
+  },
+  "protectMismatch": {
+    "message": "パスワードが一致しません。"
+  },
+  "protectButton": {
+    "message": "PDFを保護"
+  },
+  "unlockDesc": {
+    "message": "パスワードが分かる場合に保護を解除します。新しい未保護コピーを作成します。元のパスワード付きファイルは常に保持されます。"
+  },
+  "unlockButton": {
+    "message": "PDFのロック解除"
+  },
+  "propTitle": {
+    "message": "タイトル"
+  },
+  "propAuthor": {
+    "message": "作成者"
+  },
+  "propSubject": {
+    "message": "件名"
+  },
+  "propKeywords": {
+    "message": "キーワード"
+  },
+  "propCreator": {
+    "message": "作成アプリ"
+  },
+  "propProducer": {
+    "message": "生成ツール"
+  },
+  "propCreated": {
+    "message": "作成日"
+  },
+  "propModified": {
+    "message": "更新日"
+  },
+  "propPdfVersion": {
+    "message": "PDFバージョン"
+  },
+  "propPages": {
+    "message": "ページ数"
+  },
+  "propFileSize": {
+    "message": "ファイルサイズ"
+  },
+  "propHasFormFields": {
+    "message": "フォームフィールドあり"
+  },
+  "resultAria": {
+    "message": "結果"
+  },
+  "resultInput": {
+    "message": "入力"
+  },
+  "resultOutput": {
+    "message": "出力"
+  },
+  "resultSaved": {
+    "message": "削減"
+  },
+  "resultChange": {
+    "message": "変化"
+  },
+  "resultSummary": {
+    "message": "$1で完了 · $2個のファイル · 元ファイルは未変更。"
+  },
+  "resultStatusSaved": {
+    "message": "保存しました。"
+  },
+  "resultStatusZipSaved": {
+    "message": "ZIPを保存しました。"
+  },
+  "resultStatusFolderSaved": {
+    "message": "選択したフォルダに$1個のファイルを保存しました。"
+  },
+  "resultDownloadZip": {
+    "message": "ZIPをダウンロード"
+  },
+  "resultSaveAllFolder": {
+    "message": "すべてフォルダに保存…"
+  },
+  "resultSaveFile": {
+    "message": "ファイルを保存"
+  },
+  "progressAria": {
+    "message": "処理中"
+  },
+  "progressWorking": {
+    "message": "処理中…"
+  },
+  "errorProblemAria": {
+    "message": "問題"
+  },
+  "errorCantComplete": {
+    "message": "完了できません"
+  },
+  "errorTechnicalDetails": {
+    "message": "技術的な詳細"
+  },
+  "importAria": {
+    "message": "タブからインポート"
+  },
+  "importTitle": {
+    "message": "このタブからPDFをインポートしますか？"
+  },
+  "importMessage": {
+    "message": "UnlimitedPDFは $1 からPDFを取得し、すべてデバイス上で処理します。そのサイトへの一時アクセス許可を求められる場合があります。"
+  },
+  "importPdf": {
+    "message": "PDFをインポート"
+  },
+  "errorChoosePdfImage": {
+    "message": "PDFまたは画像ファイル（PDF、JPG、PNG、WebP）を選択してください。"
+  },
+  "warnHugeFile": {
+    "message": "これは非常に大きなファイルです。成功するかはデバイスと操作内容によります。"
+  },
+  "warnLargeFile": {
+    "message": "大きなファイルです。重い操作は遅めのメモリ配慮モードで実行されます。"
+  },
+  "errorPasswordProtectedOpen": {
+    "message": "このPDFはパスワード保護されており、このバージョンでは開けません。"
+  },
+  "errorPdfCouldNotOpen": {
+    "message": "このPDFを開けませんでした。破損しているか、対応していない可能性があります。"
+  },
+  "errorAddValidMergePdfs": {
+    "message": "結合する有効な未暗号化PDFファイルを追加してください。"
+  },
+  "errorResponseNotPdf": {
+    "message": "応答はPDFではありませんでした。"
+  },
+  "errorCannotImportTab": {
+    "message": "このタブからPDFをインポートできませんでした。ダウンロードしてから、ここでファイルを開いてください。"
+  },
+  "errorCannotDeleteEveryPage": {
+    "message": "すべてのページは削除できません。少なくとも1ページ残してください。"
+  },
+  "toastCancelled": {
+    "message": "キャンセルしました。"
+  },
+  "jobApplyingPageChanges": {
+    "message": "ページ変更を適用中"
+  },
+  "jobMergingPdfs": {
+    "message": "PDFを結合中"
+  },
+  "jobBuildingPdfImages": {
+    "message": "画像からPDFを作成中"
+  },
+  "jobSplittingPdf": {
+    "message": "PDFを分割中"
+  },
+  "jobAddingWatermark": {
+    "message": "透かしを追加中"
+  },
+  "jobAddingPageNumbers": {
+    "message": "ページ番号を追加中"
+  },
+  "jobOptimizingPdf": {
+    "message": "PDFを最適化中"
+  },
+  "jobExtractingText": {
+    "message": "テキストを抽出中"
+  },
+  "jobRenderingPagesImages": {
+    "message": "ページを画像としてレンダリング中"
+  },
+  "jobCompressingRaster": {
+    "message": "圧縮中（ページをラスタ化）"
+  },
+  "jobProtectingPdf": {
+    "message": "AES-256でPDFを保護中…"
+  },
+  "jobRemovingPassword": {
+    "message": "パスワード保護を解除中…"
+  },
+  "resultOrganizedPdf": {
+    "message": "整理済みPDF"
+  },
+  "resultMergedPdf": {
+    "message": "結合済みPDF"
+  },
+  "resultImagesPdf": {
+    "message": "画像 → PDF"
+  },
+  "resultSplitFiles": {
+    "message": "$1個のファイルに分割"
+  },
+  "resultSplitFileOne": {
+    "message": "1個のファイルに分割"
+  },
+  "resultWatermarkedPdf": {
+    "message": "透かし入りPDF"
+  },
+  "resultNumberedPdf": {
+    "message": "ページ番号付きPDF"
+  },
+  "resultOptimizedPdf": {
+    "message": "最適化済みPDF"
+  },
+  "resultExtractedText": {
+    "message": "抽出したテキスト"
+  },
+  "resultImageFiles": {
+    "message": "$1枚の画像"
+  },
+  "resultImageFileOne": {
+    "message": "1枚の画像"
+  },
+  "resultCompressedPdf": {
+    "message": "圧縮済みPDF"
+  },
+  "resultProtectedPdf": {
+    "message": "保護済みPDF"
+  },
+  "resultUnlockedPdf": {
+    "message": "ロック解除済みPDF"
+  },
+  "noteAlreadyOptimized": {
+    "message": "このファイルはすでに十分最適化されています。出力は小さくないため、元ファイルを保持してください。"
+  },
+  "noteMetadataRemoved": {
+    "message": "文書メタデータ（タイトル、作成者、日付など）を削除しました。"
+  },
+  "noteNoSelectableText": {
+    "message": "選択可能なテキストが見つかりません。スキャン文書のようです。OCR（今後対応）が必要です。"
+  },
+  "noteRasterCompression": {
+    "message": "ラスタ圧縮によりページは画像に置き換えられました。選択可能テキスト、リンク、フォーム、注釈、アクセシビリティは失われます。元ファイルは変更されません。"
+  },
+  "noteRasterNotSmaller": {
+    "message": "この設定では結果が元より小さくありません。元ファイルを保持し、DPI/品質を下げて試してください。"
+  },
+  "notePasswordProtected": {
+    "message": "AES-256パスワード保護を適用しました。開くには設定したパスワードが必要です。"
+  },
+  "notePasswordNoRecovery": {
+    "message": "パスワードは安全に保管してください。忘れた場合の復旧方法はありません。"
+  },
+  "notePasswordRemoved": {
+    "message": "パスワード保護を解除しました。出力は未保護のPDFです。慎重に保管してください。"
+  },
+  "errorNoDocumentOpen": {
+    "message": "開いている文書がありません。"
+  },
+  "errorNoPagesDocument": {
+    "message": "文書にページがありません。"
+  },
+  "errorEnterPageRange": {
+    "message": "少なくとも1つのページまたは範囲を入力してください。"
+  },
+  "errorInvalidPageRange": {
+    "message": "$1 は有効なページ範囲ではありません。"
+  },
+  "errorNotPageNumber": {
+    "message": "$1 にページ番号ではない値が含まれています。"
+  },
+  "errorPageOutOfRange": {
+    "message": "ページ $1 は範囲外です（文書は$2ページ）。"
+  },
+  "errorPageOutOfRangeOne": {
+    "message": "ページ $1 は範囲外です（文書は1ページ）。"
+  },
+  "errorFileEmpty": {
+    "message": "$1 は空です。"
+  },
+  "errorPdfTooLarge": {
+    "message": "$1 はブラウザで安全に処理するには大きすぎます。"
+  },
+  "errorInvalidPdfHeader": {
+    "message": "$1 は有効なPDFではありません（%PDFヘッダーがありません）。"
+  },
+  "errorImageTooLarge": {
+    "message": "$1 は安全に処理するには大きすぎます。"
+  },
+  "errorUnsupportedImage": {
+    "message": "$1 は対応画像ではありません（JPEG、PNG、WebPを使用してください）。"
+  },
+  "errorUnsupportedImageType": {
+    "message": "$1 は未対応の画像形式です。"
+  },
+  "errorAddAtLeastOneImage": {
+    "message": "画像を少なくとも1枚追加してください。"
+  },
+  "errorAddAtLeastOnePdf": {
+    "message": "結合するPDFを少なくとも1つ追加してください。"
+  },
+  "errorInputNoPage": {
+    "message": "$1 にページ $2 はありません。"
+  },
+  "errorMergedNoPages": {
+    "message": "結合後の文書にページがありません。"
+  },
+  "errorDocumentNoPagesKeepOne": {
+    "message": "文書にページがなくなります。少なくとも1ページ残してください。"
+  },
+  "errorPasswordProtectedUnsupported": {
+    "message": "このPDFはパスワード保護されています。このバージョンでは暗号化PDFの開封やロック解除は利用できません。"
+  },
+  "errorPdfCouldNotRead": {
+    "message": "このPDFを読み取れませんでした。破損しているか、このバージョンで未対応の機能を使用している可能性があります。"
+  },
+  "errorEnterWatermarkText": {
+    "message": "透かしテキストを入力してください。"
+  },
+  "errorNothingToSplit": {
+    "message": "現在の設定で分割できるものはありません。"
+  },
+  "errorUnknownQpdfOperation": {
+    "message": "不明なQPDF操作です。"
+  },
+  "errorIncorrectPassword": {
+    "message": "パスワードが正しくありません。確認してもう一度お試しください。"
+  },
+  "errorNotPasswordProtected": {
+    "message": "このPDFはパスワード保護されていないため、ロック解除は不要です。"
+  },
+  "errorPdfCouldNotReadShort": {
+    "message": "このPDFを読み取れませんでした。破損しているか、対応していない可能性があります。"
+  },
+  "errorPdfProcessingFailed": {
+    "message": "PDF処理に失敗しました: $1"
+  },
+  "errorEnterProtectPassword": {
+    "message": "PDFを保護するパスワードを入力してください。"
+  },
+  "errorEnterUnlockPassword": {
+    "message": "PDFのロック解除用パスワードを入力してください。"
+  },
+  "errorCannotDecodeImage": {
+    "message": "画像をデコードできません。"
+  },
+  "netImportNotAuthorized": {
+    "message": "このURLはインポート用に明示的に許可されていません。文書処理はオフラインのみです。"
+  },
+  "netImportAuthorized": {
+    "message": "ユーザーが許可したアクティブタブPDFインポートです。"
+  },
+  "preflightCanvasSide": {
+    "message": "要求サイズ $1×$2px はキャンバス制限 $3px を超えています。"
+  },
+  "preflightCanvasArea": {
+    "message": "要求面積 $1 MP は安全なキャンバス面積を超えています。"
+  },
+  "errorPageDoesNotExist": {
+    "message": "ページ $1 は存在しません。"
+  },
+  "errorUnexpected": {
+    "message": "予期しないエラーです。"
+  },
+  "errorServerResponded": {
+    "message": "サーバー応答: $1"
+  },
+  "errorOperationCancelled": {
+    "message": "操作をキャンセルしました。"
+  },
+  "errorBlockedNetworkRequest": {
+    "message": "ネットワーク要求をブロックしました: $1"
+  },
+  "errorFailedLoadQpdf": {
+    "message": "qpdf.wasm の読み込みに失敗しました: $1"
+  },
+  "errorCanvasContextUnavailable": {
+    "message": "Canvas 2Dコンテキストを利用できません。"
+  },
+  "paperA4": {
+    "message": "A4用紙"
+  },
+  "paperLetter": {
+    "message": "レター"
+  },
+  "paperLegal": {
+    "message": "リーガル"
+  },
+  "watermarkDefaultText": {
+    "message": "下書き"
+  }
+}

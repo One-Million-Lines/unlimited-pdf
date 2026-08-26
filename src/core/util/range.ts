@@ -9,6 +9,7 @@
  *  - Out-of-bounds or malformed tokens throw a RangeParseError with a clear
  *    message; the UI shows it verbatim.
  */
+import { t } from '../../shared/i18n';
 
 export class RangeParseError extends Error {
   constructor(message: string) {
@@ -23,9 +24,9 @@ export class RangeParseError extends Error {
  * which matters for extraction/merge ordering.
  */
 export function parsePageRanges(input: string, pageCount: number): number[] {
-  if (pageCount <= 0) throw new RangeParseError('The document has no pages.');
+  if (pageCount <= 0) throw new RangeParseError(t('errorNoPagesDocument'));
   const trimmed = input.trim();
-  if (trimmed === '') throw new RangeParseError('Enter at least one page or range.');
+  if (trimmed === '') throw new RangeParseError(t('errorEnterPageRange'));
 
   const tokens = trimmed
     .split(/[,\s]+/)
@@ -62,21 +63,21 @@ function splitRange(token: string): [string, string] | null {
   if (idx <= 0 || idx === token.length - 1) return null;
   // Reject multiple dashes like "1-2-3".
   if (token.indexOf('-', idx + 1) !== -1) {
-    throw new RangeParseError(`"${token}" is not a valid page range.`);
+    throw new RangeParseError(t('errorInvalidPageRange', `"${token}"`));
   }
   return [token.slice(0, idx), token.slice(idx + 1)];
 }
 
 function resolvePageToken(raw: string, pageCount: number, context: string): number {
-  const t = raw.trim().toLowerCase();
-  if (t === 'end' || t === 'last') return pageCount;
-  if (t === 'start' || t === 'first') return 1;
-  if (!/^\d+$/.test(t)) {
-    throw new RangeParseError(`"${context}" contains a value that is not a page number.`);
+  const token = raw.trim().toLowerCase();
+  if (token === 'end' || token === 'last') return pageCount;
+  if (token === 'start' || token === 'first') return 1;
+  if (!/^\d+$/.test(token)) {
+    throw new RangeParseError(t('errorNotPageNumber', `"${context}"`));
   }
-  const n = Number.parseInt(t, 10);
+  const n = Number.parseInt(token, 10);
   if (n < 1 || n > pageCount) {
-    throw new RangeParseError(`Page ${n} is out of range (document has ${pageCount} page${pageCount === 1 ? '' : 's'}).`);
+    throw new RangeParseError(pageCount === 1 ? t('errorPageOutOfRangeOne', String(n)) : t('errorPageOutOfRange', [String(n), String(pageCount)]));
   }
   return n;
 }

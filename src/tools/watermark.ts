@@ -8,6 +8,7 @@ import { loadPdf, savePdf } from './pdf-lib-util';
 import { parseHexColor } from '../core/util/color';
 import { throwIfAborted } from '../core/pipeline/types';
 import type { FontKey } from './compile';
+import { t } from '../shared/i18n';
 
 const FONT_MAP: Record<FontKey, StandardFonts> = {
   Helvetica: StandardFonts.Helvetica,
@@ -42,7 +43,7 @@ export const DEFAULT_WATERMARK: WatermarkOptions = {
 
 export async function addWatermark(bytes: Uint8Array, options: Partial<WatermarkOptions>): Promise<Uint8Array> {
   const opts = { ...DEFAULT_WATERMARK, ...options };
-  if (!opts.text.trim()) throw new Error('Enter watermark text.');
+  if (!opts.text.trim()) throw new Error(t('errorEnterWatermarkText'));
 
   const doc = await loadPdf(bytes);
   const font = await doc.embedFont(FONT_MAP[opts.fontKey] ?? StandardFonts.HelveticaBold);

@@ -5,6 +5,7 @@
 import { PDFDocument } from 'pdf-lib';
 import { loadPdf, savePdf } from './pdf-lib-util';
 import { throwIfAborted } from '../core/pipeline/types';
+import { t } from '../shared/i18n';
 
 export interface MergeInput {
   bytes: Uint8Array;
@@ -19,7 +20,7 @@ export interface MergeOptions {
 }
 
 export async function mergePdfs(inputs: MergeInput[], opts: MergeOptions = {}): Promise<Uint8Array> {
-  if (inputs.length === 0) throw new Error('Add at least one PDF to merge.');
+  if (inputs.length === 0) throw new Error(t('errorAddAtLeastOnePdf'));
 
   const out = await PDFDocument.create();
   let done = 0;
@@ -36,7 +37,7 @@ export async function mergePdfs(inputs: MergeInput[], opts: MergeOptions = {}): 
 
     for (const i of indices) {
       if (i < 0 || i >= count) {
-        throw new Error(`"${input.name}" has no page ${i + 1}.`);
+        throw new Error(t('errorInputNoPage', [`"${input.name}"`, String(i + 1)]));
       }
     }
 
@@ -47,6 +48,6 @@ export async function mergePdfs(inputs: MergeInput[], opts: MergeOptions = {}): 
     opts.onProgress?.(done, total);
   }
 
-  if (out.getPageCount() === 0) throw new Error('The merged document would have no pages.');
+  if (out.getPageCount() === 0) throw new Error(t('errorMergedNoPages'));
   return savePdf(out);
 }

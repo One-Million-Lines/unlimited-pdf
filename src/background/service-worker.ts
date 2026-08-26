@@ -5,6 +5,7 @@
  * MV3 service workers can be terminated at any time.
  */
 import { buildWorkspaceUrl } from '../ui/shared/nav';
+import { t } from '../shared/i18n';
 
 const CONTEXT_MENU_ID = 'unlimitedpdf-open-link';
 
@@ -19,7 +20,7 @@ function createContextMenu(): void {
   chrome.contextMenus.create(
     {
       id: CONTEXT_MENU_ID,
-      title: 'Open link in UnlimitedPDF',
+      title: t('contextMenuOpenLink'),
       contexts: ['link'],
       targetUrlPatterns: ['*://*/*.pdf', '*://*/*.pdf?*'],
     },

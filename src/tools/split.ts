@@ -6,6 +6,7 @@ import { PDFDocument } from 'pdf-lib';
 import { loadPdf, savePdf } from './pdf-lib-util';
 import { pad, outputName } from '../core/util/filename';
 import { throwIfAborted, type NamedBytes } from '../core/pipeline/types';
+import { t } from '../shared/i18n';
 
 export type SplitSpec =
   | { mode: 'everyPage' }
@@ -58,11 +59,11 @@ export async function splitPdf(
   const src = await loadPdf(bytes);
   const pageCount = src.getPageCount();
   const groups = planSplit(pageCount, spec);
-  if (groups.length === 0) throw new Error('Nothing to split with the current settings.');
+  if (groups.length === 0) throw new Error(t('errorNothingToSplit'));
 
   for (const group of groups) {
     for (const i of group) {
-      if (i < 0 || i >= pageCount) throw new Error(`Page ${i + 1} does not exist.`);
+      if (i < 0 || i >= pageCount) throw new Error(t('errorPageDoesNotExist', String(i + 1)));
     }
   }
 

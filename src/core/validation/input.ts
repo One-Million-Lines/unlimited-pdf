@@ -2,6 +2,7 @@
  * Input validation and type sniffing (spec §9.1: validate magic bytes as well
  * as extensions/MIME). Treats every input as hostile.
  */
+import { t } from '../../shared/i18n';
 
 export type DetectedType = 'pdf' | 'jpeg' | 'png' | 'webp' | 'unknown';
 
@@ -76,12 +77,12 @@ export function validatePdfInput(
   limits: ValidationLimits = DEFAULT_LIMITS,
 ): void {
   const b = bytesOf(input);
-  if (b.length === 0) throw new ValidationError(`"${name}" is empty.`);
+  if (b.length === 0) throw new ValidationError(t('errorFileEmpty', `"${name}"`));
   if (limits.maxBytes > 0 && b.length > limits.maxBytes) {
-    throw new ValidationError(`"${name}" is too large to process safely in the browser.`);
+    throw new ValidationError(t('errorPdfTooLarge', `"${name}"`));
   }
   if (!isPdfBytes(b)) {
-    throw new ValidationError(`"${name}" is not a valid PDF (missing %PDF header).`);
+    throw new ValidationError(t('errorInvalidPdfHeader', `"${name}"`));
   }
 }
 
@@ -92,13 +93,13 @@ export function validateImageInput(
   limits: ValidationLimits = DEFAULT_LIMITS,
 ): 'jpeg' | 'png' | 'webp' {
   const b = bytesOf(input);
-  if (b.length === 0) throw new ValidationError(`"${name}" is empty.`);
+  if (b.length === 0) throw new ValidationError(t('errorFileEmpty', `"${name}"`));
   if (limits.maxBytes > 0 && b.length > limits.maxBytes) {
-    throw new ValidationError(`"${name}" is too large to process safely.`);
+    throw new ValidationError(t('errorImageTooLarge', `"${name}"`));
   }
   const type = detectType(b);
   if (!isSupportedImage(type)) {
-    throw new ValidationError(`"${name}" is not a supported image (use JPEG, PNG or WebP).`);
+    throw new ValidationError(t('errorUnsupportedImage', `"${name}"`));
   }
   return type;
 }

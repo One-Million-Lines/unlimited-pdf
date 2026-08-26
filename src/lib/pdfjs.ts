@@ -8,6 +8,7 @@ import * as pdfjs from 'pdfjs-dist';
 import PdfjsWorker from 'pdfjs-dist/build/pdf.worker.min.mjs?worker';
 import type { PDFDocumentProxy, PDFPageProxy } from 'pdfjs-dist';
 import { assembleReadingOrder, type TextFragment } from '../core/util/reading-order';
+import { t } from '../shared/i18n';
 
 let workerReady = false;
 function ensureWorker(): void {
@@ -33,7 +34,7 @@ export interface DocProperties {
 
 export class PasswordRequiredError extends Error {
   constructor() {
-    super('This PDF is password-protected.');
+    super(t('errorPasswordProtectedOpen'));
     this.name = 'PasswordRequiredError';
   }
 }
@@ -125,7 +126,7 @@ export function renderPageToCanvas(
   canvas.width = Math.ceil(viewport.width);
   canvas.height = Math.ceil(viewport.height);
   const ctx = canvas.getContext('2d');
-  if (!ctx) throw new Error('Canvas 2D context unavailable.');
+  if (!ctx) throw new Error(t('errorCanvasContextUnavailable'));
   const task = page.render({ canvas, canvasContext: ctx, viewport });
   return { promise: task.promise, cancel: () => task.cancel() };
 }

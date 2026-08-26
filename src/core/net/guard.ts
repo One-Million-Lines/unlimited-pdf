@@ -7,6 +7,7 @@
  * allow/deny decision so it can be unit-tested and so every fetch in the app
  * routes through one auditable place.
  */
+import { t } from '../../shared/i18n';
 
 export interface NetworkDecision {
   allowed: boolean;
@@ -35,10 +36,10 @@ export function evaluateRequest(url: string, allowlist: Iterable<string>): Netwo
   if (!set.has(url)) {
     return {
       allowed: false,
-      reason: 'This URL was not explicitly authorized for import. Document processing is offline-only.',
+      reason: t('netImportNotAuthorized'),
     };
   }
-  return { allowed: true, reason: 'User-authorized active-tab PDF import.' };
+  return { allowed: true, reason: t('netImportAuthorized') };
 }
 
 /**
@@ -62,7 +63,7 @@ export class NetworkGuard {
   async fetch(url: string, init?: RequestInit): Promise<Response> {
     const decision = evaluateRequest(url, this.allowlist);
     if (!decision.allowed) {
-      throw new Error(`Blocked network request: ${decision.reason}`);
+      throw new Error(t('errorBlockedNetworkRequest', decision.reason));
     }
     this.allowlist.delete(url);
     return fetch(url, { ...init, redirect: 'follow' });

@@ -3,6 +3,7 @@
  * a cancellable job that reports structured progress and produces a
  * deterministic output.
  */
+import { t } from '../../shared/i18n';
 
 export type JobPhase = 'loading' | 'analyzing' | 'processing' | 'validating' | 'saving';
 
@@ -42,7 +43,7 @@ export class ToolError extends Error {
 
 /** Throw a cancellation error if the signal has aborted. */
 export function throwIfAborted(signal?: AbortSignal): void {
-  if (signal?.aborted) throw new ToolError('cancelled', 'Operation cancelled.');
+  if (signal?.aborted) throw new ToolError('cancelled', t('errorOperationCancelled'));
 }
 
 /** A result envelope carrying size/time deltas for the result summary. */

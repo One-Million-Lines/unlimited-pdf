@@ -4,6 +4,7 @@
  */
 import { PDFDocument } from 'pdf-lib';
 import { ToolError } from '../core/pipeline/types';
+import { t } from '../shared/i18n';
 
 export interface LoadOptions {
   /** Attempt to ignore encryption (used only for read-only inspection). */
@@ -26,12 +27,12 @@ export async function loadPdf(
     if (name === 'EncryptedPDFError' || /encrypt/i.test(message)) {
       throw new ToolError(
         'passwordRequired',
-        'This PDF is password-protected. Opening or unlocking encrypted PDFs is not available in this version.',
+        t('errorPasswordProtectedUnsupported'),
       );
     }
     throw new ToolError(
       'damaged',
-      'This PDF could not be read. It may be damaged or use a feature this version does not support.',
+      t('errorPdfCouldNotRead'),
       message,
     );
   }

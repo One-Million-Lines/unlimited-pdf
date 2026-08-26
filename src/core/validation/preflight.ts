@@ -3,6 +3,7 @@
  * Used before rasterizing a PDF page (PDF→images, raster compression) to warn
  * about requests likely to exceed safe canvas or memory limits.
  */
+import { t } from '../../shared/i18n';
 
 // Conservative browser canvas limits. Chrome caps a single dimension at 16384px
 // and total area well below the theoretical maximum; we stay comfortably under.
@@ -40,8 +41,8 @@ export function preflightRaster(widthPt: number, heightPt: number, dpi: number):
   if (!withinCanvasLimits) {
     reason =
       widthPx > MAX_CANVAS_SIDE || heightPx > MAX_CANVAS_SIDE
-        ? `Requested size ${widthPx}×${heightPx}px exceeds the ${MAX_CANVAS_SIDE}px canvas limit.`
-        : `Requested area ${megapixels.toFixed(0)} MP exceeds the safe canvas area.`;
+        ? t('preflightCanvasSide', [String(widthPx), String(heightPx), String(MAX_CANVAS_SIDE)])
+        : t('preflightCanvasArea', megapixels.toFixed(0));
   }
 
   return {

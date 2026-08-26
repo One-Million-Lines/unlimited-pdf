@@ -113,6 +113,7 @@ async function buildAll() {
   writeFileSync(resolve(DIST, 'manifest.json'), JSON.stringify(manifest, null, 2) + '\n');
 
   copyDir(resolve(ROOT, 'public/icons'), resolve(DIST, 'icons'));
+  copyDir(resolve(ROOT, 'public/_locales'), resolve(DIST, '_locales'));
 
   console.log(`\n  ✓ ${manifest.name} v${manifest.version}`);
   console.log(`    permissions: ${manifest.permissions.join(', ')}`);
