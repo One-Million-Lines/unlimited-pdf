@@ -204,7 +204,7 @@ function FeedbackModal({ onClose }: { onClose: () => void }) {
             <div class="popup-title">{t('feedbackTitle')}</div>
             <div class="popup-sub">{t('feedbackSubtitle')}</div>
           </div>
-          <button class="btn btn-ghost" onClick={onClose}>{t('commonClose')}</button>
+          <button type="button" class="btn btn-ghost" onClick={onClose}>{t('commonClose')}</button>
         </div>
         {success ? (
           <div class="feedback-status success">{t('feedbackSuccess')}</div>
@@ -244,11 +244,11 @@ function FeedbackModal({ onClose }: { onClose: () => void }) {
         )}
         <div class="feedback-actions">
           {success ? (
-            <button class="btn btn-primary" onClick={onClose}>{t('commonDone')}</button>
+            <button type="button" class="btn btn-primary" onClick={onClose}>{t('commonDone')}</button>
           ) : (
             <>
-              <button class="btn btn-ghost" onClick={onClose} disabled={submitting}>{t('commonCancel')}</button>
-              <button class="btn btn-primary" onClick={submit} disabled={submitting}>
+              <button type="button" class="btn btn-ghost" onClick={onClose} disabled={submitting}>{t('commonCancel')}</button>
+              <button type="button" class="btn btn-primary" onClick={submit} disabled={submitting}>
                 {submitting ? t('feedbackSending') : t('feedbackSend')}
               </button>
             </>
