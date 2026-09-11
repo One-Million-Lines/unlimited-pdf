@@ -24,7 +24,7 @@ libraries (Mozilla PDF.js, pdf-lib, fflate).
 - Your PDFs, images, extracted text, or any generated output — these never leave your device.
 - Filenames, document titles, or URLs.
 - Browsing history or visited URLs.
-- Interaction/usage analytics, telemetry, or crash reports.
+- Remote interaction/usage analytics, telemetry, or crash reports.
 - Any cross-site identifiers, ads, or tracking.
 
 ## Data stored locally (and only locally)
@@ -32,6 +32,9 @@ libraries (Mozilla PDF.js, pdf-lib, fflate).
 - **Settings** via `chrome.storage.local`: remembered recent **tool** names
   (never filenames or content), default export DPI, and UI toggles. Never synced,
   never transmitted. Clear them anytime in **Settings → Clear all local data**.
+- **Review prompt state** via `chrome.storage.local`: a local successful-action
+  counter and whether the in-product review prompt is pending, dismissed, or
+  done. This stays on your device and is never transmitted.
 - **Documents are not persisted** after a session unless you enable **Crash
   recovery** (off by default). If enabled, recoverable temporary data is kept
   locally and can be deleted in one click.
@@ -48,12 +51,15 @@ libraries (Mozilla PDF.js, pdf-lib, fflate).
 UnlimitedPDF will **never** request `tabs`, `history`, `cookies`, `webRequest`,
 `declarativeNetRequest`, `downloads`, or a permanent `<all_urls>` host permission.
 
-## No network requests
+## Network requests
 
-All document processing completes offline. The only network request is the
-user-initiated fetch of the exact active-tab PDF from its own site (only after
-you explicitly ask). Any future optional OCR language packs or built-in AI models
-would download only with your consent and would never include document data.
+All document processing completes offline. Network requests happen only when you
+explicitly import the exact active-tab PDF from its own site, send feedback, or
+submit an optional 1–3 star review comment. Review prompt usage tracking stays
+local-only; review comment submissions include the extension id, version,
+`type: "review"`, star count, comment text, honeypot, and timestamp. Any future
+optional OCR language packs or built-in AI models would download only with your
+consent and would never include document data.
 
 ## Security
 

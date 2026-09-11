@@ -22,7 +22,7 @@ import { detectType, validatePdfInput, validateImageInput, isPdfBytes } from '..
 import { preflightRaster, fittedDpi, sizeTier } from '../../core/validation/preflight';
 import { outputName } from '../../core/util/filename';
 import { parsePageSet } from '../../core/util/range';
-import { pushRecentTool } from '../../core/persistence/settings';
+import { pushRecentTool, recordReviewUsage } from '../../core/persistence/settings';
 import { NetworkGuard } from '../../core/net/guard';
 import { ToolError, type NamedBytes } from '../../core/pipeline/types';
 import type { CompilePage } from '../../tools/compile';
@@ -511,6 +511,7 @@ export class WorkspaceStore {
       toast: null,
     });
     if (this.state.activeTool) void pushRecentTool(this.state.activeTool);
+    void recordReviewUsage();
   }
 
   /* -------------------------------- tools ------------------------------- */

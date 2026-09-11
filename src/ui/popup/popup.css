@@ -120,3 +120,31 @@
   height: 0;
   overflow: hidden;
 }
+
+.review-card {
+  gap: 12px;
+}
+.review-question {
+  margin: 0;
+  font-weight: 600;
+}
+.review-stars {
+  display: flex;
+  gap: 4px;
+}
+.review-star {
+  border: none;
+  background: transparent;
+  color: #cbd1dc;
+  font-size: 28px;
+  line-height: 1;
+  padding: 2px;
+  transition: color 0.12s ease;
+}
+.review-star:hover,
+.review-star.on {
+  color: #f59e0b;
+}
+.review-comment {
+  min-height: 84px;
+}

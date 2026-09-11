@@ -1,20 +1,24 @@
 import { APP_VERSION } from './version';
 
 /**
- * Typed Manifest V3 definition. Serialized to dist/manifest.json by
- * scripts/build.mjs — the manifest is never hand-edited.
+ * Per-browser Manifest V3 generator.
  *
  * Permission philosophy (spec §7.7): request the minimum. UnlimitedPDF ships
- * with only `storage` (small settings/recent-tool list) and `activeTab`
- * (user-invoked "open the PDF in this tab"). Broad host access is requested at
- * runtime, one origin at a time, only when the user explicitly imports the
- * active-tab PDF. `contextMenus` is optional and off by default.
+ * with only `storage` and `activeTab`. Broad host access is requested at
+ * runtime, one origin at a time, only when the user explicitly imports a PDF.
  *
- * The CSP keeps everything local: only extension-packaged scripts run, and
- * `wasm-unsafe-eval` is pre-authorized for future packaged WebAssembly
- * (OCR / QPDF) without permitting remote code.
+ *   - Chrome / Edge: service_worker (module), minimum_chrome_version.
+ *   - Firefox:       background.scripts array, browser_specific_settings.gecko,
+ *                    no minimum_chrome_version.
  */
-export function buildManifest(): Record<string, unknown> {
+
+export type BuildTarget = 'chrome' | 'edge' | 'firefox';
+
+export const MIN_CHROME_VERSION = '116';
+export const MIN_FIREFOX_VERSION = '121.0';
+export const GECKO_ID = 'unlimited-pdf@onemillionlines.com';
+
+export function buildManifest(target: BuildTarget = 'chrome'): Record<string, unknown> {
   const icons = {
     '16': 'icons/icon-16.png',
     '32': 'icons/icon-32.png',
@@ -22,23 +26,18 @@ export function buildManifest(): Record<string, unknown> {
     '128': 'icons/icon-128.png',
   };
 
-  return {
+  const base: Record<string, unknown> = {
     manifest_version: 3,
     name: '__MSG_extName__',
     short_name: '__MSG_extShortName__',
     version: APP_VERSION,
     default_locale: 'en',
     description: '__MSG_extDesc__',
-    minimum_chrome_version: '116',
     icons,
     action: {
       default_popup: 'popup/index.html',
       default_title: '__MSG_actionTitle__',
       default_icon: icons,
-    },
-    background: {
-      service_worker: 'service-worker.js',
-      type: 'module',
     },
     options_ui: {
       page: 'options/index.html',
@@ -49,6 +48,32 @@ export function buildManifest(): Record<string, unknown> {
     optional_host_permissions: ['http://*/*', 'https://*/*'],
     content_security_policy: {
       extension_pages: "script-src 'self' 'wasm-unsafe-eval'; object-src 'self'",
+    },
+  };
+
+  if (target === 'firefox') {
+    return {
+      ...base,
+      background: {
+        scripts: ['service-worker.js'],
+        type: 'module',
+      },
+      browser_specific_settings: {
+        gecko: {
+          id: GECKO_ID,
+          strict_min_version: MIN_FIREFOX_VERSION,
+        },
+      },
+    };
+  }
+
+  // Chrome and Edge — identical Chromium-based manifest.
+  return {
+    ...base,
+    minimum_chrome_version: MIN_CHROME_VERSION,
+    background: {
+      service_worker: 'service-worker.js',
+      type: 'module',
     },
   };
 }

@@ -1,14 +1,13 @@
-import { useEffect, useMemo, useState } from 'preact/hooks';
+import { useEffect, useMemo, useRef, useState } from 'preact/hooks';
 import { Icon } from '../shared/icons';
 import { buildWorkspaceUrl, looksLikePdfUrl } from '../shared/nav';
 import { CATEGORIES, TOOLS, toolsByCategory, getTool, categoryLabel, type ToolDef } from '../../tools/catalog';
-import { loadSettings } from '../../core/persistence/settings';
+import { loadSettings, setReviewState, shouldPromptForReview } from '../../core/persistence/settings';
 import { t } from '../../shared/i18n';
 import { APP_VERSION } from '../../config/version';
+import { FEEDBACK_API_URL, FEEDBACK_EXTENSION, REVIEW } from '../../config/review';
 
 const GITHUB_URL = 'https://github.com/One-Million-Lines/unlimited-pdf';
-const FEEDBACK_API_URL = 'https://api.onemillionlines.com/api/extension-feedback';
-const FEEDBACK_EXTENSION = 'unlimited-pdf';
 type FeedbackType = 'bug' | 'suggestion' | 'praise' | 'other';
 
 function openWorkspace(params: { tool?: string; importUrl?: string } = {}): void {
@@ -26,11 +25,13 @@ export function PopupApp() {
   const [recent, setRecent] = useState<string[]>([]);
   const [query, setQuery] = useState('');
   const [feedbackOpen, setFeedbackOpen] = useState(false);
+  const [reviewOpen, setReviewOpen] = useState(false);
 
   useEffect(() => {
     (async () => {
       const settings = await loadSettings();
       if (settings.rememberRecentTools) setRecent(settings.recentTools);
+      setReviewOpen(await shouldPromptForReview());
     })();
     if (typeof chrome !== 'undefined' && chrome.tabs?.query) {
       chrome.tabs.query({ active: true, currentWindow: true }, (tabs) => {
@@ -152,6 +153,134 @@ export function PopupApp() {
         </a>
       </div>
       {feedbackOpen && <FeedbackModal onClose={() => setFeedbackOpen(false)} />}
+      {reviewOpen && !feedbackOpen && <ReviewPrompt onClose={() => setReviewOpen(false)} />}
+    </div>
+  );
+}
+
+function ReviewPrompt({ onClose }: { onClose: () => void }) {
+  const [chosen, setChosen] = useState(0);
+  const [hovered, setHovered] = useState(0);
+  const [showComment, setShowComment] = useState(false);
+  const [comment, setComment] = useState('');
+  const [submitting, setSubmitting] = useState(false);
+  const [success, setSuccess] = useState(false);
+  const commentRef = useRef<HTMLTextAreaElement>(null);
+
+  useEffect(() => {
+    if (showComment) commentRef.current?.focus();
+  }, [showComment]);
+
+  useEffect(() => {
+    if (!success) return;
+    const timeout = window.setTimeout(onClose, 2200);
+    return () => window.clearTimeout(timeout);
+  }, [success, onClose]);
+
+  const dismiss = async () => {
+    await setReviewState('dismissed');
+    onClose();
+  };
+
+  const openStoreReview = async () => {
+    await setReviewState('done');
+    if (typeof chrome !== 'undefined' && chrome.tabs?.create) {
+      chrome.tabs.create({ url: REVIEW.chromeStoreReviewUrl });
+    } else {
+      window.open(REVIEW.chromeStoreReviewUrl, '_blank', 'noopener');
+    }
+    onClose();
+  };
+
+  const chooseStars = async (stars: number) => {
+    setChosen(stars);
+    setHovered(0);
+    if (stars >= 4) {
+      await openStoreReview();
+      return;
+    }
+    setShowComment(true);
+  };
+
+  const submit = async () => {
+    if (!chosen || submitting) return;
+    setSubmitting(true);
+    await fetch(REVIEW.feedbackEndpoint, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        extension: REVIEW.extensionId,
+        version: APP_VERSION,
+        type: 'review',
+        stars: chosen,
+        description: comment.trim(),
+        honeypot: '',
+        timestamp: new Date().toISOString(),
+      }),
+    }).catch(() => undefined);
+    await setReviewState('done');
+    setSubmitting(false);
+    setSuccess(true);
+  };
+
+  const activeStars = hovered || chosen;
+
+  return (
+    <div class="feedback-modal">
+      <div class="feedback-card review-card" role="dialog" aria-modal="true" aria-label={t('reviewPromptAria')}>
+        <div class="feedback-head">
+          <div>
+            <div class="popup-title">{t('reviewPromptTitle')}</div>
+            <div class="popup-sub">{success ? t('reviewThanks') : t('reviewPromptSubtitle')}</div>
+          </div>
+          {!success && (
+            <button type="button" class="btn btn-ghost btn-icon" aria-label={t('reviewDismissAria')} onClick={() => void dismiss()}>
+              <Icon name="x" size={16} />
+            </button>
+          )}
+        </div>
+        {success ? (
+          <div class="feedback-status success">{t('reviewThanks')}</div>
+        ) : (
+          <>
+            <p class="review-question">{showComment ? t('reviewLowPrompt') : t('reviewQuestion')}</p>
+            <div class="review-stars" role="radiogroup" aria-label={t('reviewRatingAria')}>
+              {[1, 2, 3, 4, 5].map((stars) => (
+                <button
+                  key={stars}
+                  type="button"
+                  class={`review-star${stars <= activeStars ? ' on' : ''}`}
+                  role="radio"
+                  aria-label={t(stars === 1 ? 'reviewOneStarAria' : 'reviewStarsAria', String(stars))}
+                  aria-checked={chosen === stars}
+                  onMouseEnter={() => setHovered(stars)}
+                  onMouseLeave={() => setHovered(0)}
+                  onClick={() => void chooseStars(stars)}
+                >
+                  ★
+                </button>
+              ))}
+            </div>
+            {showComment && (
+              <>
+                <textarea
+                  ref={commentRef}
+                  class="feedback-textarea review-comment"
+                  placeholder={t('reviewCommentPlaceholder')}
+                  maxLength={2000}
+                  value={comment}
+                  onInput={(e) => setComment((e.target as HTMLTextAreaElement).value)}
+                />
+                <div class="feedback-actions">
+                  <button type="button" class="btn btn-primary" onClick={() => void submit()} disabled={submitting}>
+                    {submitting ? t('feedbackSending') : t('feedbackSend')}
+                  </button>
+                </div>
+              </>
+            )}
+          </>
+        )}
+      </div>
     </div>
   );
 }

@@ -319,6 +319,50 @@
     "message": "Send feedback",
     "description": "Feedback submit button."
   },
+  "reviewPromptAria": {
+    "message": "Leave a review",
+    "description": "Review prompt dialog aria label."
+  },
+  "reviewPromptTitle": {
+    "message": "Enjoying UnlimitedPDF?",
+    "description": "Review prompt title."
+  },
+  "reviewPromptSubtitle": {
+    "message": "Rate your experience",
+    "description": "Review prompt subtitle."
+  },
+  "reviewQuestion": {
+    "message": "Enjoying UnlimitedPDF? Rate your experience",
+    "description": "Review prompt question."
+  },
+  "reviewLowPrompt": {
+    "message": "Sorry to hear that — what could we improve?",
+    "description": "Low rating comment prompt."
+  },
+  "reviewCommentPlaceholder": {
+    "message": "Tell us how we can improve…",
+    "description": "Review comment placeholder."
+  },
+  "reviewThanks": {
+    "message": "Thanks for helping us improve! 🙌",
+    "description": "Review feedback thank-you."
+  },
+  "reviewDismissAria": {
+    "message": "Dismiss",
+    "description": "Review prompt dismiss button aria label."
+  },
+  "reviewRatingAria": {
+    "message": "Rating",
+    "description": "Review star rating aria label."
+  },
+  "reviewOneStarAria": {
+    "message": "1 star",
+    "description": "One-star rating aria label."
+  },
+  "reviewStarsAria": {
+    "message": "$1 stars",
+    "description": "Multi-star rating aria label."
+  },
   "optionsTitle": {
     "message": "UnlimitedPDF settings",
     "description": "Options page heading."
