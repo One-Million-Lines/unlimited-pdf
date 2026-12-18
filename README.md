@@ -45,7 +45,7 @@ no unfinished feature is ever exposed. See [ROADMAP](#roadmap) for what’s next
 Requirements: **Node ≥ 20**.
 
 ```bash
-npm install          # install pinned dependencies
+npm ci --include=dev          # install pinned dependencies
 npm run build        # generate icons + build the extension into dist/
 ```
 

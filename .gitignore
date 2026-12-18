@@ -10,3 +10,6 @@ tests/e2e/.tmp/
 *.log
 .DS_Store
 .vite/
+
+# TypeScript build cache
+*.tsbuildinfo
